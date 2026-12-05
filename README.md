@@ -4,10 +4,10 @@ Personal, globally accessible multi-category e-commerce platform (`Electronics`,
 
 ## Phase 1 Baseline Artifacts (`docs/`)
 
-- [ABS_CODE_Ecommerce_SRS.pdf](docs/ABS_CODE_Ecommerce_SRS.pdf) — ISO/IEC/IEEE 29148:2018 & IEEE Std 830 Software Requirements Specification (v1.0 Final)
-- [ABS_CODE_Ecommerce_SRS.tex](docs/ABS_CODE_Ecommerce_SRS.tex) — LaTeX (`IEEEtran`) source for the SRS document
+- [ABS_CODE_Ecommerce_SRS.tex](docs/ABS_CODE_Ecommerce_SRS.tex) — ISO/IEC/IEEE 29148:2018 & IEEE Std 830 LaTeX (`IEEEtran`) SRS source (v1.0 Final)
 - [ABS_CODE_Theme_Laptop_Design.jpg](docs/ABS_CODE_Theme_Laptop_Design.jpg) — Finalized storefront visual cover (`#121D19` Forest Slate, `#EFE7DA` Warm Parchment, `#C4A16B` Antique Gold)
-- [logo.png](docs/logo.png) — Original brand asset
+- [ABS_CODE_Admin_Console_Prototype.html](docs/ABS_CODE_Admin_Console_Prototype.html) — Finalized Laptop & Phone Admin Console UI (Obsidian/Forest/Brass theme with icon+text phone bottom island & expanded left panel)
+- [logo.png](docs/logo.png) — Original ABS CODE logo recolored to website Forest Green & Antique Gold theme
 
 ## Delivery Schedule (4-Day Milestone Plan)
 
