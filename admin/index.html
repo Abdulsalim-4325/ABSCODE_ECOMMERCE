@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ABS CODE — Commerce Operations &amp; Admin Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="app.js"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div class="ambient-backdrop"></div>
+
+  <!-- =========================================================
+       INTRO SPLASH CURTAIN + FLYING ABS CODE LOGO (CENTER -> TOP LEFT)
+  ========================================================== -->
+  <div id="introCurtain" aria-hidden="true">
+    <div class="intro-ring"></div>
+    <div id="introSpacer" class="h-14"></div>
+    <div id="introCaption" class="mt-8 text-center transition-all duration-500">
+      <div class="font-mono text-[10px] uppercase tracking-[0.28em] text-brass">abscode.store • Operations OS</div>
+      <div class="mt-2.5 w-36 h-[2px] mx-auto bg-alabaster/10 rounded-full overflow-hidden">
+        <div id="introProgress" class="h-full bg-brass w-0 transition-all duration-700 ease-out"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Logo Clone used solely during the Center -> Top-Left Flight -->
+  <div id="flyingLogo" class="hidden">
+    <div class="bg-alabaster px-3.5 py-1.5 rounded-full border border-brass/70 shadow-[0_12px_40px_rgba(198,168,116,0.28)] flex items-center gap-2">
+      <img src="../docs/logo.png" alt="ABS CODE" class="h-7 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+      <span class="hidden inline-flex items-center gap-1.5 pr-1">
+        <svg class="w-6 h-6 text-[#141B18]" viewBox="0 0 32 32" fill="none">
+          <path d="M5 24L13.5 7L22 24H18.2L16.3 19.8H10.7L8.8 24H5ZM12 16.8H15L13.5 13.2L12 16.8Z" fill="currentColor"/>
+          <path d="M18 11.5C21.5 9.2 25.5 8.5 28 8.5L24.5 13.5" stroke="#9E7F4B" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span class="font-brand font-bold text-base tracking-[0.12em] text-[#141B18]">ABS CODE</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN RESPONSIVE APP SHELL
+  ========================================================== -->
+  <div class="relative z-10 flex-1 flex flex-col max-w-[1580px] w-full mx-auto px-3 sm:px-5 lg:px-6 pt-3 sm:pt-4 pb-24 lg:pb-8 gap-3.5 lg:gap-4">
+
+    <!-- UNIFIED TOP ADMIN CONSOLE HEADER -->
+    <header class="reveal-item sticky top-2.5 sm:top-3 z-40 w-full rounded-full surface-panel px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-3 shadow-2xl backdrop-blur-xl" style="transition-delay: 40ms;">
+      <!-- Left: Mobile Drawer Trigger + Brand Target Anchor -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button onclick="openMobileDrawer()" aria-label="Open menu" class="lg:hidden w-9 h-9 rounded-full surface-sub flex items-center justify-center text-main hover:border-brass transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="16" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+
+        <!-- Exact Target Slot where Center Logo lands -->
+        <button id="brandTarget" onclick="switchPage('overview')" class="bg-alabaster px-3 sm:px-3.5 py-1.5 rounded-full border border-brass/60 flex items-center gap-2 shadow-sm hover:scale-[1.02] transition-transform opacity-0">
+          <img src="../docs/logo.png" alt="ABS CODE" class="h-6 sm:h-7 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden inline-flex items-center gap-1.5 pr-0.5">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-[#141B18]" viewBox="0 0 32 32" fill="none">
+              <path d="M5 24L13.5 7L22 24H18.2L16.3 19.8H10.7L8.8 24H5ZM12 16.8H15L13.5 13.2L12 16.8Z" fill="currentColor"/>
+              <path d="M18 11.5C21.5 9.2 25.5 8.5 28 8.5L24.5 13.5" stroke="#9E7F4B" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <span class="font-brand font-bold text-sm sm:text-base tracking-[0.12em] text-[#141B18]">ABS CODE</span>
+          </span>
+        </button>
+
+        <div class="hidden xl:flex items-center gap-2 px-3 py-1 rounded-full surface-sub text-[11px] text-muted">
+          <span class="w-2 h-2 rounded-full bg-sage animate-pulse"></span>
+          <span>Live Ops • 2FA</span>
+        </div>
+      </div>
+
+      <!-- Center: Global Command Palette Trigger -->
+      <button onclick="openCommandPalette()" class="hidden md:flex items-center justify-between w-full max-w-md px-4 py-2 rounded-full surface-sub text-xs text-muted hover:border-brass transition group">
+        <span class="flex items-center gap-2 truncate">
+          <svg class="w-3.5 h-3.5 text-brass shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="truncate">Search orders, SKUs, warehouses, logs...</span>
+        </span>
+        <kbd class="px-2 py-0.5 rounded-full bg-slateCard/80 hairline font-mono text-[10px] text-brass group-hover:bg-brass group-hover:text-obsidian transition">⌘K</kbd>
+      </button>
+
+      <!-- Right: Dynamic Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Mobile Quick Search -->
+        <button onclick="openCommandPalette()" aria-label="Search" class="md:hidden w-8 h-8 rounded-full surface-sub flex items-center justify-center text-brass">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+
+        <!-- Currency Cycle -->
+        <button onclick="cycleCurrency()" id="currBtn" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full surface-sub text-[11px] sm:text-xs font-medium text-main tabular-nums hover:border-brass transition">
+          INR ₹ ⌄
+        </button>
+
+        <!-- Font Switcher (Desktop) -->
+        <button onclick="cycleFont()" id="fontBtn" title="Switch Typography" class="hidden sm:inline-flex items-center px-2.5 py-2 rounded-full surface-sub text-[11px] font-mono text-brass hover:border-brass transition">
+          Sans
+        </button>
+
+        <!-- Theme Switcher -->
+        <button onclick="toggleTheme()" id="themeBtn" title="Toggle Obsidian / Alabaster" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full surface-sub flex items-center justify-center text-xs text-main hover:border-brass transition">
+          ☾
+        </button>
+
+        <!-- Notifications Popover Trigger -->
+        <div class="relative">
+          <button onclick="toggleNotifications()" aria-label="Notifications" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full surface-sub flex items-center justify-center text-main hover:border-brass transition relative">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span id="notifDot" class="w-2 h-2 rounded-full bg-terracotta absolute top-1.5 right-2"></span>
+          </button>
+          <div id="notifPopover" class="hidden absolute right-0 mt-2.5 w-80 max-w-[90vw] rounded-2xl surface-panel shadow-2xl p-3.5 z-50 page-enter">
+            <div class="flex items-center justify-between pb-2 mb-2 hairline-b">
+              <span class="font-serif text-base font-semibold text-main">Live Alerts</span>
+              <button onclick="clearNotifDot()" class="text-[10px] font-mono text-brass hover:underline">Mark read</button>
+            </div>
+            <div id="notifList" class="space-y-2 max-h-60 overflow-y-auto text-xs"></div>
+          </div>
+        </div>
+
+        <!-- + New Product Primary CTA -->
+        <button onclick="openProductModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-brass hover:bg-brassLight text-obsidian text-xs font-bold shadow-md transition active:scale-95">
+          <span>+ New Product</span>
+        </button>
+
+        <!-- Owner Badge -->
+        <button onclick="switchPage('audit')" title="Owner • Abdul Salim (2FA Active)" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-forestDeep border border-brass/55 flex items-center justify-center font-brand font-bold text-xs text-brass hover:scale-105 transition">
+          AS
+        </button>
+      </div>
+    </header>
+
+    <!-- MOBILE EXPANDABLE OPERATIONS QUICK-BAR (Native Phone Experience) -->
+    <div class="lg:hidden reveal-item" style="transition-delay: 90ms;">
+      <div class="rounded-2xl surface-card px-3.5 py-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <button onclick="toggleEl('mobileQuickCatalog')" class="flex items-center gap-2 text-xs font-semibold text-brass">
+            <span class="w-2 h-2 rounded-full bg-sage animate-pulse"></span>
+            <span id="mobileActiveTitle">Overview • Live Ops</span>
+            <svg class="w-3.5 h-3.5 transition-transform" id="mobileQuickChevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <button onclick="openProductModal()" class="px-3 py-1 rounded-full bg-brass text-obsidian text-[11px] font-bold">+ Product</button>
+        </div>
+        <div id="mobileQuickCatalog" class="hidden mt-3 pt-2.5 border-t border-alabaster/10 grid grid-cols-2 gap-1.5 text-[11px]">
+          <button onclick="jumpCatalogCategory('Electronics')" class="text-left px-2.5 py-1.5 rounded-xl surface-sub text-main flex justify-between"><span>Electronics</span><span class="font-mono text-brass" data-cat-count="Electronics">0</span></button>
+          <button onclick="jumpCatalogCategory('Watches')" class="text-left px-2.5 py-1.5 rounded-xl surface-sub text-main flex justify-between"><span>Watches</span><span class="font-mono text-brass" data-cat-count="Watches">0</span></button>
+          <button onclick="jumpCatalogCategory('Fragrances')" class="text-left px-2.5 py-1.5 rounded-xl surface-sub text-main flex justify-between"><span>Fragrances</span><span class="font-mono text-brass" data-cat-count="Fragrances">0</span></button>
+          <button onclick="jumpCatalogCategory('Home & Carry')" class="text-left px-2.5 py-1.5 rounded-xl surface-sub text-main flex justify-between"><span>Home &amp; Carry</span><span class="font-mono text-brass" data-cat-count="Home & Carry">0</span></button>
+          <button onclick="switchPage('warehouses')" class="text-left px-2.5 py-1.5 rounded-xl surface-sub text-muted">Warehouses (4)</button>
+          <button onclick="switchPage('concierge')" class="text-left px-2.5 py-1.5 rounded-xl surface-sub text-muted">AI Concierge</button>
+          <button onclick="switchPage('fx')" class="text-left px-2.5 py-1.5 rounded-xl surface-sub text-muted">FX &amp; Duties</button>
+          <button onclick="switchPage('cms')" class="text-left px-2.5 py-1.5 rounded-xl surface-sub text-muted">Storefront CMS</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BODY: LEFT DYNAMIC ISLAND DOCK + MAIN WORKSPACE -->
+    <div class="flex-1 flex items-start gap-4 lg:gap-5">
+
+      <!-- LAPTOP/DESKTOP LEFT DYNAMIC ISLAND DOCK -->
+      <aside id="desktopIsland" class="reveal-item hidden lg:flex flex-col sticky top-[82px] dynamic-island-dock p-3 shrink-0 overflow-y-auto no-scrollbar" style="transition-delay: 110ms;">
+        <div class="flex items-center justify-between px-2 pt-1 pb-2.5 mb-2 hairline-b">
+          <div class="flex items-center gap-2 island-label">
+            <span class="w-2 h-2 rounded-full bg-brass"></span>
+            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-brass font-semibold">Command Island</span>
+          </div>
+          <button onclick="toggleIslandCollapse()" title="Morph Dynamic Island" class="w-7 h-7 rounded-full surface-sub flex items-center justify-center text-brass hover:bg-brass hover:text-obsidian transition mx-auto lg:mx-0">
+            <svg id="islandCollapseIcon" class="w-3.5 h-3.5 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+        </div>
+
+        <nav class="space-y-1 text-xs" id="desktopSidebarNav">
+          <!-- Primary Modules -->
+          <button data-page="overview" onclick="switchPage('overview')" title="Overview" class="side-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-full transition-all">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span class="island-label truncate">Overview</span>
+          </button>
+
+          <button data-page="analytics" onclick="switchPage('analytics')" title="Analytics & Funnel" class="side-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-full transition-all">
+            <span class="flex items-center gap-2.5 truncate">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span class="island-label truncate">Analytics &amp; Funnel</span>
+            </span>
+            <span class="island-badge font-mono text-[9px] px-1.5 py-0.5 rounded-full bg-sage/20 text-sage">LIVE</span>
+          </button>
+
+          <!-- Dynamic Expandable Catalog & Stock Accordion -->
+          <div class="pt-0.5">
+            <button data-page="catalog" onclick="handleCatalogIslandClick()" title="Catalog & Stock" class="side-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl transition-all">
+              <span class="flex items-center gap-2.5 truncate">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                <span class="island-label truncate font-semibold">Catalog &amp; Stock</span>
+              </span>
+              <svg id="catChevron" class="island-badge w-3.5 h-3.5 transition-transform duration-200 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="catAccordion" class="island-accordion-body mt-1.5 ml-3 pl-3 border-l border-brass/30 space-y-1">
+              <button onclick="jumpCatalogCategory('Electronics')" class="w-full text-left py-1 text-[11px] text-muted hover:text-brass flex justify-between transition"><span>Electronics</span><span class="font-mono text-brass" data-cat-count="Electronics">0</span></button>
+              <button onclick="jumpCatalogCategory('Watches')" class="w-full text-left py-1 text-[11px] text-muted hover:text-brass flex justify-between transition"><span>Watches &amp; Horology</span><span class="font-mono" data-cat-count="Watches">0</span></button>
+              <button onclick="jumpCatalogCategory('Fragrances')" class="w-full text-left py-1 text-[11px] text-muted hover:text-brass flex justify-between transition"><span>Fragrances</span><span class="font-mono" data-cat-count="Fragrances">0</span></button>
+              <button onclick="jumpCatalogCategory('Home & Carry')" class="w-full text-left py-1 text-[11px] text-muted hover:text-brass flex justify-between transition"><span>Home &amp; Carry</span><span class="font-mono" data-cat-count="Home & Carry">0</span></button>
+              <button onclick="jumpCatalogCategory('3D')" class="w-full text-left py-1 text-[11px] text-sage hover:text-brass flex justify-between transition"><span>3D Assets (.glb)</span><span class="font-mono">3D</span></button>
+              <button onclick="openProductModal()" class="w-full text-left py-1 text-[11px] font-semibold text-brass hover:underline">+ Add SKU / Stock</button>
+            </div>
+          </div>
+
+          <button data-page="pricing" onclick="switchPage('pricing')" title="Pricing, Promos & Bundles" class="side-btn w-full flex items-center gap-2.5 px-3.5 py-2 rounded-full transition-all">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>
+            <span class="island-label truncate">Pricing &amp; Promos</span>
+          </button>
+
+          <button data-page="warehouses" onclick="switchPage('warehouses')" title="Warehouses (4 Hubs)" class="side-btn w-full flex items-center justify-between px-3.5 py-2 rounded-full transition-all">
+            <span class="flex items-center gap-2.5 truncate">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+              <span class="island-label truncate">Warehouses</span>
+            </span>
+            <span class="island-badge font-mono text-[10px] text-muted">4</span>
+          </button>
+
+          <button data-page="orders" onclick="switchPage('orders')" title="Orders & RMA" class="side-btn w-full flex items-center justify-between px-3.5 py-2 rounded-full transition-all">
+            <span class="flex items-center gap-2.5 truncate">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <span class="island-label truncate">Orders &amp; RMA</span>
+            </span>
+            <span id="sidebarOrderBadge" class="island-badge px-1.5 py-0.5 rounded-full bg-obsidian text-[10px] font-mono text-brass">6</span>
+          </button>
+
+          <button data-page="emi" onclick="switchPage('emi')" title="Payments, BIN & 0% EMI" class="side-btn w-full flex items-center gap-2.5 px-3.5 py-2 rounded-full transition-all">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span class="island-label truncate">Payments &amp; 0% EMI</span>
+          </button>
+
+          <button data-page="fx" onclick="switchPage('fx')" title="FX Rates, VAT & Duties" class="side-btn w-full flex items-center gap-2.5 px-3.5 py-2 rounded-full transition-all">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span class="island-label truncate">FX, VAT &amp; Duties</span>
+          </button>
+
+          <button data-page="customers" onclick="switchPage('customers')" title="Customers, OTP & OAuth 2FA" class="side-btn w-full flex items-center gap-2.5 px-3.5 py-2 rounded-full transition-all">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="island-label truncate">Customers &amp; 2FA</span>
+          </button>
+
+          <button data-page="concierge" onclick="switchPage('concierge')" title="AI Concierge (LangChain)" class="side-btn w-full flex items-center gap-2.5 px-3.5 py-2 rounded-full transition-all">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><path d="M19 3v4"/><path d="M21 5h-4"/></svg>
+            <span class="island-label truncate">AI Concierge</span>
+          </button>
+
+          <!-- External Link Slots Capsule -->
+          <div class="island-ext-card my-2 p-2.5 rounded-2xl bg-forestDeep hairline-brass space-y-1.5 text-alabaster">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[9.5px] uppercase tracking-wider text-brass font-bold">External Link Slots</span>
+              <span class="font-mono text-[9px] text-sage">LINK ONLY</span>
+            </div>
+            <button onclick="switchPage('integrations')" class="w-full text-left text-[11px] text-alabaster/90 hover:text-brass flex justify-between items-center">
+              <span>• Webhook Dispatcher</span><span id="dotWebhook" class="w-2 h-2 rounded-full bg-sage"></span>
+            </button>
+            <button onclick="switchPage('integrations')" class="w-full text-left text-[11px] text-alabaster/90 hover:text-brass flex justify-between items-center">
+              <span>• Feedback API Hub</span><span id="dotFeedback" class="w-2 h-2 rounded-full bg-brass"></span>
+            </button>
+            <button onclick="switchPage('integrations')" class="w-full text-center py-1.5 mt-1 rounded-full bg-brass hover:bg-brassLight text-obsidian font-bold text-[10.5px] transition">
+              + Link External Endpoint
+            </button>
+          </div>
+
+          <button data-page="integrations" onclick="switchPage('integrations')" title="External Link Slots" class="side-btn hidden collapsed-only w-full flex items-center gap-2.5 px-3.5 py-2 rounded-full transition-all">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span class="island-label truncate">Link Slots</span>
+          </button>
+
+          <button data-page="cms" onclick="switchPage('cms')" title="Storefront CMS & Banners" class="side-btn w-full flex items-center gap-2.5 px-3.5 py-2 rounded-full transition-all">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+            <span class="island-label truncate">Storefront CMS</span>
+          </button>
+
+          <button data-page="appearance" onclick="switchPage('appearance')" title="Appearance & Motion" class="side-btn w-full flex items-center gap-2.5 px-3.5 py-2 rounded-full transition-all">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2Z"/></svg>
+            <span class="island-label truncate">Appearance</span>
+          </button>
+
+          <button data-page="audit" onclick="switchPage('audit')" title="Audit Logs & Security" class="side-btn w-full flex items-center gap-2.5 px-3.5 py-2 rounded-full transition-all">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span class="island-label truncate">Audit &amp; Security</span>
+          </button>
+        </nav>
+      </aside>
+
+      <!-- MAIN BENTO WORKSPACE -->
+      <main id="mainCanvas" class="reveal-item flex-1 min-w-0 rounded-[26px] sm:rounded-[32px] surface-panel p-4 sm:p-5 lg:p-6 shadow-2xl space-y-4" style="transition-delay: 160ms;">
+        <!-- Dynamic Module Container -->
+        <div id="workspaceContent"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MOBILE FLOATING BOTTOM ISLAND BAR (< 1024px ONLY)
+  ========================================================== -->
+  <nav id="mobileBottomNav" class="lg:hidden fixed bottom-3 left-3 right-3 z-40 mobile-bottom-island rounded-[24px] px-2 py-1.5 flex items-center justify-between gap-1 overflow-x-auto no-scrollbar snap-x">
+    <button data-mpage="overview" onclick="switchPage('overview')" class="phone-tab snap-center flex flex-col items-center justify-center gap-0.5 min-w-[58px] px-2 py-1.5 rounded-2xl transition-all shrink-0">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span class="text-[9.5px] leading-tight">Overview</span>
+    </button>
+    <button data-mpage="analytics" onclick="switchPage('analytics')" class="phone-tab snap-center flex flex-col items-center justify-center gap-0.5 min-w-[58px] px-2 py-1.5 rounded-2xl transition-all shrink-0">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+      <span class="text-[9.5px] leading-tight">Analytics</span>
+    </button>
+    <button data-mpage="catalog" onclick="switchPage('catalog')" class="phone-tab snap-center flex flex-col items-center justify-center gap-0.5 min-w-[58px] px-2 py-1.5 rounded-2xl transition-all shrink-0">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+      <span class="text-[9.5px] leading-tight">Catalog</span>
+    </button>
+    <button data-mpage="orders" onclick="switchPage('orders')" class="phone-tab snap-center flex flex-col items-center justify-center gap-0.5 min-w-[58px] px-2 py-1.5 rounded-2xl transition-all shrink-0">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="text-[9.5px] leading-tight">Orders</span>
+    </button>
+    <button data-mpage="emi" onclick="switchPage('emi')" class="phone-tab snap-center flex flex-col items-center justify-center gap-0.5 min-w-[58px] px-2 py-1.5 rounded-2xl transition-all shrink-0">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <span class="text-[9.5px] leading-tight">EMI/FX</span>
+    </button>
+    <button data-mpage="integrations" onclick="switchPage('integrations')" class="phone-tab snap-center flex flex-col items-center justify-center gap-0.5 min-w-[58px] px-2 py-1.5 rounded-2xl transition-all shrink-0">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      <span class="text-[9.5px] leading-tight">Links</span>
+    </button>
+    <button data-mpage="audit" onclick="switchPage('audit')" class="phone-tab snap-center flex flex-col items-center justify-center gap-0.5 min-w-[58px] px-2 py-1.5 rounded-2xl transition-all shrink-0">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span class="text-[9.5px] leading-tight">Audit</span>
+    </button>
+    <button onclick="openMobileDrawer()" class="snap-center flex flex-col items-center justify-center gap-0.5 min-w-[58px] px-2 py-1.5 rounded-2xl text-brass shrink-0">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+      <span class="text-[9.5px] leading-tight">All 14</span>
+    </button>
+  </nav>
+
+  <!-- =========================================================
+       MOBILE FULL-MODULE SLIDE-OVER DRAWER
+  ========================================================== -->
+  <div id="mobileDrawer" class="hidden fixed inset-0 z-50 modal-backdrop lg:hidden" onclick="if(event.target===this) closeMobileDrawer()">
+    <div class="drawer-slide w-[300px] max-w-[85vw] h-full surface-panel rounded-r-3xl p-4 flex flex-col overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 mb-3 hairline-b">
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-brass">ABS CODE • 14 Modules</div>
+          <div class="font-serif text-lg font-semibold text-main">Operations Console</div>
+        </div>
+        <button onclick="closeMobileDrawer()" class="w-8 h-8 rounded-full surface-sub flex items-center justify-center text-muted">✕</button>
+      </div>
+      <div id="mobileDrawerList" class="space-y-1 text-xs flex-1"></div>
+      <div class="pt-3 mt-3 border-t border-alabaster/10 flex items-center justify-between text-[11px] text-muted">
+        <button onclick="cycleFont()" class="px-3 py-1.5 rounded-full surface-sub font-mono text-brass">Cycle Font</button>
+        <button onclick="replayIntro()" class="px-3 py-1.5 rounded-full surface-sub text-main">Replay Intro</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       COMMAND PALETTE MODAL (⌘K / Ctrl+K)
+  ========================================================== -->
+  <div id="cmdModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-start justify-center pt-16 sm:pt-24 px-4" onclick="if(event.target===this) closeCommandPalette()">
+    <div class="w-full max-w-xl rounded-3xl surface-panel shadow-2xl overflow-hidden page-enter">
+      <div class="flex items-center gap-3 px-4 py-3.5 hairline-b">
+        <svg class="w-4 h-4 text-brass shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="cmdInput" type="text" placeholder="Jump to module, SKU, order ID, or run action..." class="w-full bg-transparent text-sm text-main placeholder:text-muted focus:outline-none" oninput="renderCommandResults(this.value)" />
+        <kbd class="px-2 py-0.5 rounded surface-sub font-mono text-[10px] text-muted">ESC</kbd>
+      </div>
+      <div id="cmdResults" class="max-h-80 overflow-y-auto p-2 space-y-1 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       NEW PRODUCT / SKU MODAL
+  ========================================================== -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="if(event.target===this) closeProductModal()">
+    <div class="w-full max-w-lg rounded-3xl surface-panel p-5 sm:p-6 shadow-2xl page-enter max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 mb-4 hairline-b">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-brass">Catalog Mutation</span>
+          <h3 class="font-serif text-2xl font-semibold text-main">Publish New Product</h3>
+        </div>
+        <button onclick="closeProductModal()" class="w-8 h-8 rounded-full surface-sub flex items-center justify-center text-muted hover:text-main">✕</button>
+      </div>
+      <form onsubmit="submitNewProduct(event)" class="space-y-3.5 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-muted mb-1">Product Name</label>
+            <input required id="npName" placeholder="e.g. Meridian Titanium 42mm" class="w-full px-3.5 py-2.5 rounded-xl console-input" />
+          </div>
+          <div>
+            <label class="block text-muted mb-1">SKU Code</label>
+            <input required id="npSku" placeholder="SKU-W99" class="w-full px-3.5 py-2.5 rounded-xl console-input font-mono uppercase" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-muted mb-1">Category</label>
+            <select id="npCategory" class="w-full px-3 py-2.5 rounded-xl console-input">
+              <option>Electronics</option>
+              <option>Watches</option>
+              <option>Fragrances</option>
+              <option>Home &amp; Carry</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-muted mb-1">Price (INR ₹)</label>
+            <input required type="number" min="500" id="npPrice" placeholder="28500" class="w-full px-3.5 py-2.5 rounded-xl console-input tabular-nums" />
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <label class="block text-muted mb-1">Opening Stock</label>
+            <input required type="number" min="0" id="npStock" value="25" class="w-full px-3.5 py-2.5 rounded-xl console-input tabular-nums" />
+          </div>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded-xl surface-sub">
+          <div>
+            <div class="font-semibold text-main">Attach 3D Viewer Asset (.glb)</div>
+            <div class="text-[11px] text-muted">Enables interactive WebGL inspection on storefront</div>
+          </div>
+          <input type="checkbox" id="np3d" checked class="w-4 h-4 accent-[#C6A874]" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeProductModal()" class="px-4 py-2.5 rounded-full surface-sub text-muted hover:text-main">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-full bg-brass hover:bg-brassLight text-obsidian font-bold shadow-md">Publish to Storefront</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION CONTAINER
+  ========================================================== -->
+  <div id="toastStack" class="fixed bottom-20 lg:bottom-6 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+
+  <!-- =========================================================
+       COMPLETE DYNAMIC APPLICATION ENGINE
+  ========================================================== -->
+</body>
+</html>
