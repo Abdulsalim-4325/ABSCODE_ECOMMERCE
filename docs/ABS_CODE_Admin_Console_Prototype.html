@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABS CODE — Commerce Operations & Admin Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#111514',
+            slateCard: '#181D1B',
+            slateHover: '#1F2623',
+            forestDeep: '#162420',
+            brass: '#C6A874',
+            brassDark: '#A98A55',
+            alabaster: '#F2EDE4',
+            sage: '#4E9F78',
+            terracotta: '#C86D51',
+          },
+          fontFamily: {
+            serif: ['"Newsreader"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            brand: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-obsidian: #111514;
+      --bg-card: #181D1B;
+      --accent-brass: #C6A874;
+      --surface-alabaster: #F2EDE4;
+      --border-hairline: rgba(242, 237, 228, 0.09);
+      --border-brass: rgba(198, 168, 116, 0.32);
+    }
+    body {
+      background-color: var(--bg-obsidian);
+      color: #F2EDE4;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    body.font-editorial { font-family: 'Newsreader', Georgia, serif; }
+    body.font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+    body.theme-light {
+      background-color: #F2EDE4;
+      color: #111514;
+    }
+    body.theme-light .themed-surface { background-color: #FFFFFF !important; color: #111514 !important; border-color: rgba(18, 29, 25, 0.14) !important; }
+    body.theme-light .themed-canvas { background-color: #FAF7F0 !important; border-color: rgba(18, 29, 25, 0.16) !important; }
+    body.theme-light .themed-sub { background-color: #F2EDE4 !important; color: #162420 !important; }
+    body.theme-light .text-alabaster, body.theme-light .text-alabaster\/90, body.theme-light .text-alabaster\/85, body.theme-light .text-alabaster\/75 { color: #121D19 !important; }
+    body.theme-light .text-alabaster\/65, body.theme-light .text-alabaster\/60, body.theme-light .text-alabaster\/55, body.theme-light .text-alabaster\/50 { color: #4B5752 !important; }
+
+    .hairline { border: 1px solid var(--border-hairline); }
+    .hairline-brass { border: 1px solid var(--border-brass); }
+    .hairline-b { border-bottom: 1px solid var(--border-hairline); }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-thumb { background: rgba(198, 168, 116, 0.28); border-radius: 9999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .dynamic-island-dock {
+      width: 262px;
+      max-height: calc(100vh - 135px);
+      border-radius: 30px;
+      background: linear-gradient(180deg, rgba(24, 29, 27, 0.96) 0%, rgba(19, 24, 22, 0.98) 100%);
+      border: 1px solid rgba(198, 168, 116, 0.26);
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+    }
+    .phone-chassis {
+      width: 400px; max-width: 100%; height: 830px; max-height: calc(100vh - 88px);
+      border-radius: 46px; border: 8px solid #222926;
+      box-shadow: 0 0 0 1px rgba(198, 168, 116, 0.28), 0 30px 70px -15px rgba(0,0,0,0.85);
+      background-color: #111514; position: relative; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .brass-toggle { width: 38px; height: 21px; border-radius: 9999px; background: #111514; border: 1px solid rgba(242,237,228,0.16); position: relative; cursor: pointer; transition: 0.2s; }
+    .brass-toggle.active { background: #C6A874; border-color: #C6A874; }
+    .brass-toggle-knob { width: 15px; height: 15px; border-radius: 9999px; background: #F2EDE4; position: absolute; top: 2px; left: 2px; transition: 0.25s; }
+    .brass-toggle.active .brass-toggle-knob { transform: translateX(17px); background: #111514; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP LIVE SWITCHER BAR -->
+  <div class="sticky top-0 z-50 bg-[#0D100F]/95 backdrop-blur-md hairline-b px-4 sm:px-6 py-2 flex items-center justify-between gap-2 themed-surface">
+    <div class="flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-sage animate-pulse"></span>
+      <span class="text-[11px] uppercase tracking-[0.18em] text-alabaster/75 font-medium">abscode.store • Live Operations Console</span>
+    </div>
+
+    <div class="flex items-center bg-slateCard p-1 rounded-full hairline themed-sub">
+      <button id="btnDesktopMode" onclick="setViewportMode('desktop')" class="px-3.5 py-1 rounded-full text-xs font-semibold bg-brass text-obsidian">Laptop Admin</button>
+      <button id="btnPhoneMode" onclick="setViewportMode('phone')" class="px-3.5 py-1 rounded-full text-xs font-medium text-alabaster/75">Phone Admin</button>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button onclick="cycleFont()" id="fontBtn" class="px-2.5 py-1 rounded-full bg-slateCard hairline text-[11px] font-mono text-brass themed-sub">Font: Sans</button>
+      <button onclick="toggleLightDark()" id="themeBtn" class="px-2.5 py-1 rounded-full bg-slateCard hairline text-[11px] text-alabaster themed-sub">☾ Obsidian</button>
+    </div>
+  </div>
+
+  <!-- LAPTOP ADMIN SHELL -->
+  <div id="desktopShell" class="flex-1 flex flex-col max-w-[1540px] w-full mx-auto px-4 sm:px-6 pt-4 pb-6 gap-4">
+    <header class="w-full rounded-full bg-slateCard/95 hairline-brass px-5 py-2.5 flex items-center justify-between gap-3 shadow-xl themed-surface">
+      <div class="flex items-center gap-3 shrink-0 cursor-pointer" onclick="switchPage('overview')">
+        <div class="w-9 h-9 rounded-full bg-forestDeep border border-brass/45 flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 36 36" fill="none">
+            <path d="M6 25C9.5 14 19 8.5 29 10.5" stroke="#C6A874" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M26 7.5L30.5 10.5L26.5 14" stroke="#C6A874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11.5 27L17.5 13L23.5 27M13.5 22.5H21.5" stroke="#F2EDE4" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="font-brand text-2xl font-bold tracking-[0.06em] text-brass">ABS CODE</span>
+        <span class="px-3 py-1 rounded-full bg-obsidian/90 hairline text-[11px] text-alabaster/75 themed-sub">Owner • 2FA</span>
+      </div>
+
+      <div class="hidden md:flex items-center justify-between w-full max-w-md px-4 py-2 rounded-full bg-obsidian/85 hairline text-xs text-alabaster/55 themed-sub">
+        <span>Search orders, SKUs, warehouses, logs...</span>
+        <kbd class="px-2 py-0.5 rounded-full bg-slateCard hairline font-mono text-[10px] text-brass">⌘K</kbd>
+      </div>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button onclick="toggleCurrencyQuick()" id="desktopCurrLabel" class="px-3.5 py-2 rounded-full bg-obsidian/90 hairline text-xs font-medium text-alabaster tabular-nums themed-sub">INR ₹ / Global ⌄</button>
+        <button onclick="switchPage('catalog')" class="px-4 py-2 rounded-full bg-brass hover:bg-alabaster text-obsidian text-xs font-bold shadow-md">+ New Product</button>
+        <div class="w-8 h-8 rounded-full bg-forestDeep border border-brass/45 flex items-center justify-center font-brand font-bold text-xs text-brass">AS</div>
+      </div>
+    </header>
+
+    <div class="flex-1 flex items-start gap-4 lg:gap-5">
+      <!-- EXPANDED SCROLLABLE LEFT SIDEBAR ISLAND (All 14 Modules + Sub-Menus) -->
+      <aside class="hidden lg:flex flex-col sticky top-16 dynamic-island-dock p-3 shrink-0 overflow-y-auto themed-surface">
+        <div class="flex items-center justify-between px-2 pt-1 pb-2.5 mb-2 hairline-b">
+          <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-brass">● Command Dock</span>
+          <span class="font-mono text-[10px] text-alabaster/50">14 MODULES</span>
+        </div>
+
+        <nav class="space-y-1 text-xs" id="sidebarNav">
+          <button data-page="overview" onclick="switchPage('overview')" class="side-btn w-full text-left px-3.5 py-2.5 rounded-full bg-brass text-obsidian font-bold">Overview</button>
+          <button data-page="analytics" onclick="switchPage('analytics')" class="side-btn w-full text-left px-3.5 py-2 rounded-full text-alabaster/80 hover:bg-forestDeep flex justify-between">
+            <span>Analytics &amp; Funnel</span><span class="font-mono text-[10px] text-sage">LIVE</span>
+          </button>
+
+          <!-- Expandable Catalog & Stock Accordion -->
+          <div class="pt-1">
+            <button onclick="toggleSubmenu('catSubmenu')" class="w-full text-left px-3.5 py-2 rounded-xl bg-forestDeep/90 hairline-brass text-alabaster font-semibold flex items-center justify-between">
+              <span>Catalog &amp; Stock</span><span class="text-brass">⌄</span>
+            </button>
+            <div id="catSubmenu" class="mt-1 ml-2 pl-2.5 border-l border-brass/30 space-y-1 max-h-40 overflow-y-auto pr-1">
+              <button onclick="switchPage('catalog')" class="w-full text-left py-1 text-[11px] text-alabaster/90 hover:text-brass flex justify-between"><span>Electronics</span><span class="font-mono text-brass">42</span></button>
+              <button onclick="switchPage('catalog')" class="w-full text-left py-1 text-[11px] text-alabaster/75 hover:text-brass flex justify-between"><span>Watches &amp; Horology</span><span class="font-mono">38</span></button>
+              <button onclick="switchPage('catalog')" class="w-full text-left py-1 text-[11px] text-alabaster/75 hover:text-brass flex justify-between"><span>Fragrances</span><span class="font-mono">34</span></button>
+              <button onclick="switchPage('catalog')" class="w-full text-left py-1 text-[11px] text-alabaster/75 hover:text-brass flex justify-between"><span>Home &amp; Carry</span><span class="font-mono">34</span></button>
+              <button onclick="switchPage('catalog')" class="w-full text-left py-1 text-[11px] text-sage hover:text-brass">3D Assets (.glb/.gltf)</button>
+              <button onclick="switchPage('catalog')" class="w-full text-left py-1 text-[11px] font-semibold text-brass">+ Bulk CSV / Stock Edit</button>
+            </div>
+          </div>
+
+          <button data-page="pricing" onclick="switchPage('pricing')" class="side-btn w-full text-left px-3.5 py-2 rounded-full text-alabaster/80 hover:bg-forestDeep">Pricing, Promos &amp; Bundles</button>
+          <button data-page="warehouses" onclick="switchPage('warehouses')" class="side-btn w-full text-left px-3.5 py-2 rounded-full text-alabaster/80 hover:bg-forestDeep">Warehouses (4 Hubs)</button>
+          <button data-page="orders" onclick="switchPage('orders')" class="side-btn w-full text-left px-3.5 py-2 rounded-full text-alabaster/80 hover:bg-forestDeep flex justify-between">
+            <span>Orders &amp; RMA</span><span class="px-1.5 rounded-full bg-obsidian text-[10px] font-mono text-brass">24</span>
+          </button>
+          <button data-page="emi" onclick="switchPage('emi')" class="side-btn w-full text-left px-3.5 py-2 rounded-full text-alabaster/80 hover:bg-forestDeep">Payments, BIN &amp; 0% EMI ⌄</button>
+          <button data-page="fx" onclick="switchPage('fx')" class="side-btn w-full text-left px-3.5 py-2 rounded-full text-alabaster/80 hover:bg-forestDeep">FX Rates, VAT &amp; Duties</button>
+          <button data-page="customers" onclick="switchPage('customers')" class="side-btn w-full text-left px-3.5 py-2 rounded-full text-alabaster/80 hover:bg-forestDeep">Customers, OTP &amp; OAuth 2FA</button>
+          <button data-page="concierge" onclick="switchPage('concierge')" class="side-btn w-full text-left px-3.5 py-2 rounded-full text-alabaster/80 hover:bg-forestDeep">AI Concierge (LangChain)</button>
+
+          <!-- External Link Slots (Link Only) -->
+          <div class="my-1.5 p-2.5 rounded-2xl bg-forestDeep hairline-brass space-y-1.5">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-brass font-bold">External Link Slots</div>
+            <button onclick="switchPage('integrations')" class="w-full text-left text-[11px] text-alabaster hover:text-brass flex justify-between">
+              <span>• Webhook Dispatcher</span><span class="text-sage">●</span>
+            </button>
+            <button onclick="switchPage('integrations')" class="w-full text-left text-[11px] text-alabaster hover:text-brass flex justify-between">
+              <span>• Feedback API Hub</span><span class="text-brass">●</span>
+            </button>
+            <button onclick="switchPage('integrations')" class="w-full text-center py-1 rounded-full bg-brass text-obsidian font-bold text-[10.5px]">+ Link External Project</button>
+          </div>
+
+          <button data-page="cms" onclick="switchPage('cms')" class="side-btn w-full text-left px-3.5 py-2 rounded-full text-alabaster/80 hover:bg-forestDeep">Storefront CMS &amp; Banners</button>
+          <button data-page="appearance" onclick="switchPage('appearance')" class="side-btn w-full text-left px-3.5 py-2 rounded-full text-alabaster/80 hover:bg-forestDeep">Appearance (Fonts &amp; Theme)</button>
+          <button data-page="audit" onclick="switchPage('audit')" class="side-btn w-full text-left px-3.5 py-2 rounded-full text-alabaster/80 hover:bg-forestDeep">Audit Logs &amp; Security</button>
+        </nav>
+      </aside>
+
+      <!-- MAIN BENTO CANVAS -->
+      <main id="mainCanvas" class="flex-1 min-w-0 rounded-[32px] bg-[#141917]/95 hairline-brass p-5 lg:p-6 shadow-2xl space-y-4 themed-canvas">
+        <div id="overviewSection" class="space-y-4">
+          <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="rounded-2xl bg-slateCard hairline p-5 themed-surface">
+              <div class="text-xs text-alabaster/65">Gross Revenue</div>
+              <div class="font-serif text-3xl font-semibold text-alabaster mt-2 tabular-nums" data-kpi="rev">₹24,86,400</div>
+              <div class="text-xs font-semibold text-brass mt-2">+14.2%</div>
+            </div>
+            <div class="rounded-2xl bg-slateCard hairline p-5 themed-surface">
+              <div class="text-xs text-alabaster/65">Global Orders &amp; Stock</div>
+              <div class="font-serif text-3xl font-semibold text-alabaster mt-2 tabular-nums">1,482</div>
+              <div class="text-xs font-semibold text-sage mt-2">+9.8% • 6 Low SKUs</div>
+            </div>
+            <div class="rounded-2xl bg-slateCard hairline p-5 themed-surface">
+              <div class="text-xs text-alabaster/65">0% EMI Share</div>
+              <div class="font-serif text-3xl font-semibold text-alabaster mt-2 tabular-nums">38.4%</div>
+              <div class="text-xs font-semibold text-brass mt-2">+5.1%</div>
+            </div>
+            <div class="rounded-2xl bg-alabaster text-obsidian p-5 shadow-md">
+              <div class="text-xs font-semibold text-obsidian/70">Avg Rating</div>
+              <div class="font-serif text-3xl font-bold mt-2">4.9 <span class="text-brassDark">★</span></div>
+              <div class="text-xs font-semibold text-forestDeep mt-2">Verified Reviews</div>
+            </div>
+          </section>
+
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-7 rounded-2xl bg-slateCard hairline p-5 themed-surface">
+              <div class="flex justify-between items-start mb-4">
+                <div>
+                  <h2 class="font-serif text-xl font-semibold text-alabaster">Multi-Currency Revenue Overview</h2>
+                  <p class="text-xs text-alabaster/55">Direct Storefront (Brass) vs 0% EMI Rail (Alabaster)</p>
+                </div>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-obsidian text-brass hairline">Dec: ₹4.2L</span>
+              </div>
+              <div class="grid grid-cols-12 gap-2 items-end h-44 pt-4" id="barsContainer"></div>
+            </div>
+
+            <div class="lg:col-span-5 rounded-2xl bg-slateCard hairline p-5 themed-surface flex flex-col justify-between">
+              <div class="flex justify-between items-center">
+                <h2 class="font-serif text-xl font-semibold text-alabaster">Live Stock Quick-Control</h2>
+                <span class="font-mono text-[10px] text-brass">REAL-TIME</span>
+              </div>
+              <div class="space-y-3 mt-3 text-xs" id="stockQuickList"></div>
+            </div>
+          </section>
+
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-6 rounded-2xl bg-slateCard hairline p-5 themed-surface">
+              <h2 class="font-serif text-xl font-semibold text-alabaster mb-3">Recent Global Orders</h2>
+              <div class="divide-y divide-alabaster/10 text-xs">
+                <div class="py-2 flex justify-between"><span>🇮🇳 India (INR)</span><span><strong class="font-mono">₹18,400</strong> <span class="ml-2 px-2 py-0.5 rounded-full bg-alabaster text-obsidian text-[10px] font-bold">UPI</span></span></div>
+                <div class="py-2 flex justify-between"><span>🇺🇸 USA (USD)</span><span><strong class="font-mono">$1,240</strong> <span class="ml-2 px-2 py-0.5 rounded-full bg-brass text-obsidian text-[10px] font-bold">0% EMI</span></span></div>
+                <div class="py-2 flex justify-between"><span>🇦🇪 UAE (AED)</span><span><strong class="font-mono">AED 3,150</strong> <span class="ml-2 px-2 py-0.5 rounded-full bg-obsidian hairline text-[10px]">3DS2</span></span></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 rounded-2xl bg-slateCard hairline p-5 themed-surface">
+              <div class="flex justify-between items-center mb-3">
+                <h2 class="font-serif text-xl font-semibold text-alabaster">Manual Link Slots (No Internal Dashboards)</h2>
+                <span class="font-mono text-[10px] text-brass">PLUG &amp; LINK</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div class="p-3 rounded-xl bg-obsidian/80 hairline-brass flex justify-between items-center themed-sub">
+                  <div><div class="font-semibold text-alabaster">Webhook Dispatcher</div><div class="text-[11px] text-brass">Link Endpoint ›</div></div>
+                  <div class="brass-toggle active" onclick="this.classList.toggle('active')"><div class="brass-toggle-knob"></div></div>
+                </div>
+                <div class="p-3 rounded-xl bg-obsidian/80 hairline flex justify-between items-center themed-sub">
+                  <div><div class="font-semibold text-alabaster">Feedback API Hub</div><div class="text-[11px] text-brass">Configure Key ›</div></div>
+                  <div class="brass-toggle active" onclick="this.classList.toggle('active')"><div class="brass-toggle-knob"></div></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div id="subpageSection" class="hidden space-y-4">
+          <div class="rounded-2xl bg-forestDeep hairline-brass p-5 flex justify-between items-center">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-brass text-obsidian font-mono text-[10px] font-bold" id="subTag">MODULE</span>
+              <h2 class="font-serif text-2xl font-semibold text-alabaster mt-1" id="subTitle">Catalog &amp; Stock</h2>
+            </div>
+            <button onclick="switchPage('overview')" class="px-4 py-2 rounded-full bg-obsidian text-alabaster text-xs hairline">← Overview</button>
+          </div>
+          <div id="subBody" class="rounded-2xl bg-slateCard hairline p-5 text-xs text-alabaster/80 themed-surface"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- PHONE ADMIN SHELL -->
+  <div id="phoneShell" class="hidden flex-1 items-center justify-center p-4 bg-[#0B0E0D]">
+    <div class="phone-chassis">
+      <div class="px-6 pt-3 pb-2 flex justify-between text-[11px] font-semibold text-alabaster/85">
+        <span>9:41</span><span class="font-mono text-brass">5G</span>
+      </div>
+      <div class="px-4 py-3 flex justify-between items-center hairline-b">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full bg-forestDeep border border-brass/45 flex items-center justify-center font-brand font-bold text-brass">A</div>
+          <div><div class="font-brand font-bold text-brass leading-none">ABS CODE</div><div class="text-[10px] text-alabaster/55">14 Modules • 2FA</div></div>
+        </div>
+        <button onclick="toggleCurrencyQuick()" id="mobileCurrPill" class="px-2.5 py-1 rounded-full bg-forestDeep border border-brass/35 font-mono text-[10px] text-brass">INR ₹</button>
+      </div>
+      <div class="flex-1 overflow-y-auto px-4 pt-3 pb-24 space-y-3">
+        <div class="rounded-2xl bg-slateCard hairline p-3.5">
+          <div class="text-[11px] font-semibold text-brass mb-1.5">Expandable Operations &amp; Catalog Menu ⌄</div>
+          <div class="grid grid-cols-2 gap-1.5 text-[11px] text-alabaster/85">
+            <span>• Electronics (42)</span><span>• Watches (38)</span>
+            <span>• Fragrances (34)</span><span>• Warehouses (4)</span>
+            <span>• EMI / BIN Rules</span><span>• Link Slots / Logs</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-slateCard hairline p-3.5"><div class="text-[11px] text-alabaster/60">Gross Revenue</div><div class="font-serif text-xl font-bold mt-1">₹24.86L</div></div>
+          <div class="rounded-2xl bg-alabaster text-obsidian p-3.5"><div class="text-[11px] font-semibold">Avg Rating</div><div class="font-serif text-xl font-bold mt-1">4.9 ★</div></div>
+        </div>
+        <div class="rounded-2xl bg-slateCard hairline p-3.5 space-y-2 text-xs">
+          <div class="font-serif text-base font-semibold">Live Stock Control</div>
+          <div class="flex justify-between items-center"><span>Chronos 40mm • 14</span><span class="px-2 py-0.5 rounded bg-obsidian text-brass font-mono">- / +</span></div>
+          <div class="flex justify-between items-center"><span>Studio ANC • <span class="text-terracotta">4 Low</span></span><span class="px-2.5 py-1 rounded-full bg-brass text-obsidian font-bold text-[10px]">Restock</span></div>
+        </div>
+      </div>
+      <div class="absolute bottom-3 left-3 right-3 rounded-2xl bg-[#161B19]/95 hairline-brass px-2 py-2 flex gap-1 overflow-x-auto no-scrollbar text-[10px]">
+        <button onclick="switchPage('overview')" class="px-3 py-1.5 rounded-xl bg-brass text-obsidian font-bold shrink-0">Overview</button>
+        <button onclick="switchPage('catalog')" class="px-3 py-1.5 rounded-xl text-alabaster/80 shrink-0">Catalog</button>
+        <button onclick="switchPage('orders')" class="px-3 py-1.5 rounded-xl text-alabaster/80 shrink-0">Orders</button>
+        <button onclick="switchPage('emi')" class="px-3 py-1.5 rounded-xl text-alabaster/80 shrink-0">EMI/FX</button>
+        <button onclick="switchPage('integrations')" class="px-3 py-1.5 rounded-xl text-alabaster/80 shrink-0">Links</button>
+        <button onclick="switchPage('audit')" class="px-3 py-1.5 rounded-xl text-alabaster/80 shrink-0">Logs</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let curr = 'INR';
+    let fontIdx = 0;
+    const stockItems = [
+      { sku: 'SKU-W40', name: 'Chronos 40mm Automatic Watch', qty: 14 },
+      { sku: 'SKU-E12', name: 'Studio ANC Reference Headphones', qty: 4 },
+      { sku: 'SKU-F09', name: 'Santal & Oud Extrait 100ml', qty: 68 }
+    ];
+    const bars = [[64,42],[68,45],[82,56],[94,65],[78,52],[70,46],[84,54],[100,68],[94,62],[104,72],[78,48],[92,60]];
+    const ms = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+    function renderBars() {
+      const el = document.getElementById('barsContainer');
+      if (!el) return;
+      el.innerHTML = bars.map(([d, e], i) => `
+        <div class="h-full flex flex-col items-center justify-end">
+          <div class="w-full h-full flex items-end justify-center gap-0.5">
+            <div class="w-2.5 rounded-t ${i===11?'bg-brass':'bg-brass/75'}" style="height:${d}%"></div>
+            <div class="w-2.5 rounded-t ${i===11?'bg-alabaster':'bg-alabaster/65'}" style="height:${e}%"></div>
+          </div>
+          <span class="text-[9.5px] font-mono mt-1.5 ${i===11?'text-brass font-bold':'text-alabaster/50'}">${ms[i]}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderStock() {
+      const el = document.getElementById('stockQuickList');
+      if (!el) return;
+      el.innerHTML = stockItems.map((s, idx) => `
+        <div class="p-3 rounded-xl bg-obsidian/80 hairline flex items-center justify-between themed-sub">
+          <div>
+            <div class="font-semibold text-alabaster">${s.name}</div>
+            <div class="font-mono text-[10px] ${s.qty<=5?'text-terracotta':'text-alabaster/55'}">${s.sku} • Stock: ${s.qty} ${s.qty<=5?'(Low Alert)':''}</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="adjStock(${idx},-1)" class="w-7 h-7 rounded-lg bg-slateCard hairline text-alabaster font-bold">-</button>
+            <button onclick="adjStock(${idx},1)" class="w-7 h-7 rounded-lg bg-slateCard hairline text-brass font-bold">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function adjStock(i, d) { stockItems[i].qty = Math.max(0, stockItems[i].qty + d); renderStock(); }
+    function toggleSubmenu(id) { document.getElementById(id).classList.toggle('hidden'); }
+    function setViewportMode(m) {
+      document.getElementById('desktopShell').classList.toggle('hidden', m === 'phone');
+      const p = document.getElementById('phoneShell');
+      p.classList.toggle('hidden', m !== 'phone');
+      p.classList.toggle('flex', m === 'phone');
+    }
+    function toggleCurrencyQuick() {
+      curr = curr === 'INR' ? 'USD' : 'INR';
+      document.getElementById('desktopCurrLabel').textContent = curr === 'INR' ? 'INR ₹ / Global ⌄' : 'USD $ / Global ⌄';
+      document.getElementById('mobileCurrPill').textContent = curr === 'INR' ? 'INR ₹' : 'USD $';
+      document.querySelector('[data-kpi="rev"]').textContent = curr === 'INR' ? '₹24,86,400' : '$29,837';
+    }
+    function cycleFont() {
+      const cls = ['', 'font-editorial', 'font-mono-tech'];
+      const lbl = ['Sans', 'Serif', 'Mono'];
+      fontIdx = (fontIdx + 1) % 3;
+      document.body.classList.remove('font-editorial', 'font-mono-tech');
+      if (cls[fontIdx]) document.body.classList.add(cls[fontIdx]);
+      document.getElementById('fontBtn').textContent = 'Font: ' + lbl[fontIdx];
+    }
+    function toggleLightDark() {
+      const isLight = document.body.classList.toggle('theme-light');
+      document.getElementById('themeBtn').textContent = isLight ? '☀ Alabaster' : '☾ Obsidian';
+    }
+    function switchPage(p) {
+      const ov = document.getElementById('overviewSection');
+      const sub = document.getElementById('subpageSection');
+      if (p === 'overview') { ov.classList.remove('hidden'); sub.classList.add('hidden'); return; }
+      ov.classList.add('hidden'); sub.classList.remove('hidden');
+      document.getElementById('subTag').textContent = p.toUpperCase();
+      document.getElementById('subTitle').textContent = p.charAt(0).toUpperCase() + p.slice(1) + ' Workspace';
+      document.getElementById('subBody').innerHTML = `<p>Active module ready for Day 1 FastAPI + PostgreSQL wiring: <strong>${p}</strong> (with live stock, region FX/VAT sync, 2FA verification, and link-only external endpoints).</p>`;
+    }
+    window.addEventListener('DOMContentLoaded', () => { renderBars(); renderStock(); });
+  </script>
+</body>
+</html>

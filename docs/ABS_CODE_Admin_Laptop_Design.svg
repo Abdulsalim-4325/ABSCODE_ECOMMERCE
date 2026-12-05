@@ -1,0 +1,324 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <defs>
+    <linearGradient id="brassBtn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D2B581"/>
+      <stop offset="100%" stop-color="#B5935A"/>
+    </linearGradient>
+    <linearGradient id="areaBrass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C6A874" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#C6A874" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- OBSIDIAN PAGE BACKGROUND (#111514) -->
+  <rect width="1440" height="900" fill="#111514"/>
+
+  <!-- TOP STATUS / LIVE BAR -->
+  <rect x="0" y="0" width="1440" height="38" fill="#0D100F"/>
+  <line x1="0" y1="38" x2="1440" y2="38" stroke="rgba(242,237,228,0.08)"/>
+  <circle cx="28" cy="19" r="4" fill="#4E9F78"/>
+  <text x="42" y="23" font-size="10.5" fill="#CFC8BA" letter-spacing="2">ABSCODE.STORE • LIVE OPERATIONS CONSOLE</text>
+  <rect x="615" y="6" width="212" height="26" rx="13" fill="#181D1B" stroke="rgba(242,237,228,0.1)"/>
+  <rect x="619" y="9" width="104" height="20" rx="10" fill="#C6A874"/>
+  <text x="671" y="23" font-size="10.5" font-weight="700" fill="#111514" text-anchor="middle">Laptop Admin</text>
+  <text x="774" y="23" font-size="10.5" fill="#CFC8BA" text-anchor="middle">Phone Admin</text>
+  <text x="1412" y="23" font-size="10.5" fill="#8A8273" text-anchor="end">Command Palette ⌘K</text>
+
+  <!-- UNIFIED TOP CONSOLE HEADER PILL -->
+  <rect x="20" y="50" width="1400" height="58" rx="29" fill="#181D1B" stroke="rgba(198,168,116,0.32)"/>
+  <!-- Brand Logo (Forest + Brass + Alabaster, NO RED) -->
+  <circle cx="52" cy="79" r="18" fill="#162420" stroke="#C6A874" stroke-opacity="0.45"/>
+  <path d="M40 86 C43 76, 51 71, 61 73" fill="none" stroke="#C6A874" stroke-width="2" stroke-linecap="round"/>
+  <path d="M46 88 L52 72 L58 88 M48 83 H56" fill="none" stroke="#F2EDE4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="80" y="85" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#C6A874" letter-spacing="1">ABS CODE</text>
+  <rect x="202" y="66" width="104" height="26" rx="13" fill="#111514" stroke="rgba(242,237,228,0.1)"/>
+  <text x="254" y="83" font-size="11" fill="#D5CFC3" text-anchor="middle">Admin Console</text>
+
+  <!-- Search Pill -->
+  <rect x="430" y="62" width="430" height="34" rx="17" fill="#111514" stroke="rgba(242,237,228,0.1)"/>
+  <text x="454" y="83" font-size="11.5" fill="#8A8273">Search orders, SKUs, regions, API slots, logs...</text>
+  <rect x="818" y="69" width="30" height="20" rx="10" fill="#181D1B" stroke="rgba(242,237,228,0.12)"/>
+  <text x="833" y="83" font-size="10" font-family="monospace" fill="#C6A874" text-anchor="middle">⌘K</text>
+
+  <!-- Right Top Controls -->
+  <rect x="978" y="62" width="114" height="34" rx="17" fill="#111514" stroke="rgba(242,237,228,0.1)"/>
+  <text x="1035" y="83" font-size="11" font-weight="600" fill="#F2EDE4" text-anchor="middle">INR ₹ / Global ⌄</text>
+
+  <rect x="1102" y="62" width="122" height="34" rx="17" fill="url(#brassBtn)"/>
+  <text x="1163" y="83" font-size="11.5" font-weight="700" fill="#111514" text-anchor="middle">+ New Product</text>
+
+  <rect x="1234" y="62" width="76" height="34" rx="17" fill="#111514" stroke="rgba(242,237,228,0.1)"/>
+  <text x="1272" y="83" font-size="11" fill="#C6A874" text-anchor="middle">Aa ☀/☾</text>
+
+  <rect x="1320" y="62" width="88" height="34" rx="17" fill="#111514" stroke="rgba(242,237,228,0.1)"/>
+  <circle cx="1338" cy="79" r="11" fill="#162420" stroke="#C6A874" stroke-opacity="0.5"/>
+  <text x="1338" y="83" font-size="9.5" font-weight="700" fill="#C6A874" text-anchor="middle">AS</text>
+  <text x="1376" y="83" font-size="10.5" font-weight="600" fill="#F2EDE4" text-anchor="middle">Owner</text>
+
+  <!-- ======================================================================= -->
+  <!-- LEFT EXPANDED SCROLLABLE DYNAMIC ISLAND SIDEBAR (Full Feature Menu)     -->
+  <!-- ======================================================================= -->
+  <rect x="20" y="122" width="248" height="758" rx="28" fill="#181D1B" stroke="rgba(198,168,116,0.28)"/>
+  <!-- Scroll Track Indicator on right edge of sidebar -->
+  <rect x="259" y="168" width="4" height="654" rx="2" fill="rgba(242,237,228,0.06)"/>
+  <rect x="259" y="176" width="4" height="190" rx="2" fill="rgba(198,168,116,0.45)"/>
+
+  <circle cx="42" cy="148" r="3.5" fill="#C6A874"/>
+  <text x="54" y="152" font-size="10" font-family="monospace" fill="#C6A874" letter-spacing="1.6">ISLAND COMMAND</text>
+  <line x1="34" y1="164" x2="248" y2="164" stroke="rgba(242,237,228,0.08)"/>
+
+  <!-- 1. Overview (Active Brass Pill) -->
+  <rect x="32" y="174" width="218" height="34" rx="17" fill="url(#brassBtn)"/>
+  <text x="52" y="195" font-size="12" font-weight="700" fill="#111514">Overview</text>
+
+  <!-- 2. Analytics & Traffic -->
+  <text x="52" y="228" font-size="11.5" fill="#CFC8BA">Analytics &amp; Funnel</text>
+  <text x="234" y="228" font-size="10" font-family="monospace" fill="#4E9F78" text-anchor="end">LIVE</text>
+
+  <!-- 3. Catalog & Stock (EXPANDED SCROLLABLE SUB-MENU) -->
+  <rect x="32" y="242" width="218" height="30" rx="12" fill="#162420" stroke="rgba(198,168,116,0.24)"/>
+  <text x="48" y="261" font-size="11.5" font-weight="600" fill="#F2EDE4">Catalog &amp; Stock</text>
+  <text x="234" y="261" font-size="11" fill="#C6A874" text-anchor="end">⌄</text>
+
+  <!-- Nested Scrollable Categories Box -->
+  <rect x="40" y="278" width="204" height="132" rx="12" fill="#111514" stroke="rgba(242,237,228,0.08)"/>
+  <text x="52" y="298" font-size="11" fill="#F2EDE4" font-weight="600">• Electronics</text>
+  <text x="230" y="298" font-size="10" font-family="monospace" fill="#C6A874" text-anchor="end">42</text>
+  <text x="52" y="318" font-size="11" fill="#CFC8BA">• Watches &amp; Horology</text>
+  <text x="230" y="318" font-size="10" font-family="monospace" fill="#8A8273" text-anchor="end">38</text>
+  <text x="52" y="338" font-size="11" fill="#CFC8BA">• Fragrances</text>
+  <text x="230" y="338" font-size="10" font-family="monospace" fill="#8A8273" text-anchor="end">34</text>
+  <text x="52" y="358" font-size="11" fill="#CFC8BA">• Home &amp; Carry</text>
+  <text x="230" y="358" font-size="10" font-family="monospace" fill="#8A8273" text-anchor="end">34</text>
+  <text x="52" y="378" font-size="11" fill="#4E9F78">• 3D Assets (.glb/.gltf)</text>
+  <text x="52" y="399" font-size="11" font-weight="600" fill="#C6A874">+ Quick Stock / Bulk CSV</text>
+
+  <!-- 4-13 Remaining Full Platform Navigation List -->
+  <g font-size="11.5" fill="#CFC8BA">
+    <text x="52" y="432">Pricing, Promos &amp; Bundles</text>
+    <text x="52" y="458">Global Warehouses (4 Hubs)</text>
+
+    <text x="52" y="484">Orders &amp; RMA Queue</text>
+    <rect x="210" y="472" width="28" height="16" rx="8" fill="#111514" stroke="rgba(198,168,116,0.28)"/>
+    <text x="224" y="484" font-size="9.5" font-family="monospace" fill="#C6A874" text-anchor="middle">24</text>
+
+    <text x="52" y="510">Payments, BIN &amp; 0% EMI ⌄</text>
+    <text x="52" y="536">FX Rates, VAT &amp; Duties</text>
+    <text x="52" y="562">Customers, OTP &amp; OAuth 2FA</text>
+    <text x="52" y="588">AI Concierge (LangChain)</text>
+
+    <!-- External Link Slots Highlight Group -->
+    <rect x="32" y="604" width="218" height="74" rx="14" fill="#162420" stroke="rgba(198,168,116,0.3)"/>
+    <text x="46" y="623" font-size="11" font-weight="700" fill="#C6A874">External Link Slots (Link Only)</text>
+    <text x="46" y="643" font-size="10.5" fill="#F2EDE4">• Webhook Dispatcher</text>
+    <circle cx="232" cy="639" r="3" fill="#4E9F78"/>
+    <text x="46" y="662" font-size="10.5" fill="#F2EDE4">• Feedback API Hub  + Slot</text>
+    <circle cx="232" cy="658" r="3" fill="#C6A874"/>
+
+    <text x="52" y="704">Storefront CMS &amp; Banners</text>
+    <text x="52" y="730">Appearance (Fonts &amp; Light/Dark)</text>
+    <text x="52" y="756">Audit Logs &amp; Security</text>
+    <text x="52" y="782">System Health &amp; Postman API</text>
+  </g>
+
+  <!-- Sidebar Footer Gateway Pill -->
+  <rect x="34" y="806" width="214" height="58" rx="16" fill="#111514" stroke="rgba(242,237,228,0.1)"/>
+  <circle cx="58" cy="835" r="14" fill="#162420" stroke="#C6A874" stroke-opacity="0.4"/>
+  <text x="58" y="839" font-size="9" font-family="monospace" font-weight="700" fill="#C6A874" text-anchor="middle">99.9</text>
+  <text x="80" y="831" font-size="11" font-weight="600" fill="#F2EDE4">Edge Gateway</text>
+  <text x="80" y="847" font-size="9.5" fill="#4E9F78">● Owner 2FA • 4 Regions</text>
+
+  <!-- ======================================================================= -->
+  <!-- MAIN FRAMED BENTO CANVAS (Obsidian/Forest/Brass/Alabaster Theme)        -->
+  <!-- ======================================================================= -->
+  <rect x="284" y="122" width="1136" height="758" rx="30" fill="#141917" stroke="rgba(198,168,116,0.28)"/>
+
+  <!-- ROW 1: 4 KPI SPARKLINE CARDS (3 Slate + 1 Warm Alabaster Contrast Card) -->
+  <!-- Card 1: Gross Revenue -->
+  <g transform="translate(306, 144)">
+    <rect width="262" height="120" rx="18" fill="#181D1B" stroke="rgba(242,237,228,0.09)"/>
+    <text x="18" y="28" font-size="12" fill="#B5AFA4">Gross Revenue</text>
+    <text x="18" y="68" font-family="Georgia, serif" font-size="28" font-weight="600" fill="#F2EDE4">₹24,86,400</text>
+    <text x="18" y="96" font-size="12" font-weight="600" fill="#C6A874">+14.2%</text>
+    <path d="M162 84 Q182 72, 196 76 T224 58 T244 46" fill="none" stroke="#C6A874" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Card 2: Global Orders -->
+  <g transform="translate(584, 144)">
+    <rect width="262" height="120" rx="18" fill="#181D1B" stroke="rgba(242,237,228,0.09)"/>
+    <text x="18" y="28" font-size="12" fill="#B5AFA4">Global Orders • Stock</text>
+    <text x="18" y="68" font-family="Georgia, serif" font-size="28" font-weight="600" fill="#F2EDE4">1,482</text>
+    <text x="18" y="96" font-size="12" font-weight="600" fill="#4E9F78">+9.8% • 6 Low SKUs</text>
+    <path d="M162 84 Q186 70, 204 72 T228 54 T244 44" fill="none" stroke="#4E9F78" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Card 3: 0% EMI Share -->
+  <g transform="translate(862, 144)">
+    <rect width="262" height="120" rx="18" fill="#181D1B" stroke="rgba(242,237,228,0.09)"/>
+    <text x="18" y="28" font-size="12" fill="#B5AFA4">0% EMI Share</text>
+    <text x="18" y="68" font-family="Georgia, serif" font-size="28" font-weight="600" fill="#F2EDE4">38.4%</text>
+    <text x="18" y="96" font-size="12" font-weight="600" fill="#C6A874">+5.1%</text>
+    <path d="M162 84 Q192 70, 218 58 T244 44" fill="none" stroke="#C6A874" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="244" cy="44" r="3.5" fill="#F2EDE4"/>
+  </g>
+
+  <!-- Card 4: Avg Rating (Warm Alabaster Contrast Card matching reference) -->
+  <g transform="translate(1140, 144)">
+    <rect width="258" height="120" rx="18" fill="#F2EDE4"/>
+    <text x="18" y="28" font-size="12" font-weight="600" fill="#4A453B">Avg Rating</text>
+    <text x="18" y="68" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#111514">4.9 ★</text>
+    <text x="18" y="96" font-size="12" font-weight="600" fill="#162420">Verified Reviews</text>
+    <path d="M158 84 Q182 68, 206 72 T240 48" fill="none" stroke="#162420" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="240" cy="48" r="3.5" fill="#C6A874" stroke="#111514" stroke-width="1.5"/>
+  </g>
+
+  <!-- ROW 2: MULTI-CURRENCY REVENUE DUAL-BAR CHART + CATEGORY & RAIL BREAKDOWN -->
+  <!-- Left Card (7/12): Dual-Bar Revenue -->
+  <g transform="translate(306, 282)">
+    <rect width="638" height="294" rx="20" fill="#181D1B" stroke="rgba(242,237,228,0.09)"/>
+    <text x="24" y="36" font-family="Georgia, serif" font-size="20" font-weight="600" fill="#F2EDE4">Multi-Currency Revenue Overview</text>
+    <text x="24" y="55" font-size="11.5" fill="#8A8273">Direct Storefront (Brass) vs 0% EMI Rail (Alabaster)</text>
+
+    <rect x="466" y="26" width="10" height="10" rx="2" fill="#C6A874"/>
+    <text x="482" y="35" font-size="11" fill="#D5CFC3">Direct</text>
+    <rect x="536" y="26" width="10" height="10" rx="2" fill="#F2EDE4"/>
+    <text x="552" y="35" font-size="11" fill="#D5CFC3">0% EMI</text>
+
+    <!-- Tooltip badge above Dec -->
+    <rect x="546" y="76" width="84" height="26" rx="8" fill="#111514" stroke="rgba(198,168,116,0.4)"/>
+    <text x="588" y="93" font-size="10.5" font-family="monospace" fill="#F2EDE4" text-anchor="middle">Dec: <tspan fill="#C6A874">₹4.2L</tspan></text>
+
+    <!-- 12 Paired Monthly Bars (Jan - Dec) -->
+    <g transform="translate(26, 114)">
+      <!-- Bars -->
+      <rect x="10" y="64" width="11" height="86" rx="2" fill="#9A8055"/><rect x="23" y="90" width="11" height="60" rx="2" fill="#BDB7AC"/>
+      <rect x="58" y="60" width="11" height="90" rx="2" fill="#9A8055"/><rect x="71" y="86" width="11" height="64" rx="2" fill="#BDB7AC"/>
+      <rect x="106" y="42" width="11" height="108" rx="2" fill="#9A8055"/><rect x="119" y="72" width="11" height="78" rx="2" fill="#BDB7AC"/>
+      <rect x="154" y="28" width="11" height="122" rx="2" fill="#9A8055"/><rect x="167" y="60" width="11" height="90" rx="2" fill="#BDB7AC"/>
+      <rect x="202" y="46" width="11" height="104" rx="2" fill="#9A8055"/><rect x="215" y="76" width="11" height="74" rx="2" fill="#BDB7AC"/>
+      <rect x="250" y="56" width="11" height="94" rx="2" fill="#9A8055"/><rect x="263" y="88" width="11" height="62" rx="2" fill="#BDB7AC"/>
+      <rect x="298" y="38" width="11" height="112" rx="2" fill="#9A8055"/><rect x="311" y="76" width="11" height="74" rx="2" fill="#BDB7AC"/>
+      <rect x="346" y="18" width="11" height="132" rx="2" fill="#9A8055"/><rect x="359" y="58" width="11" height="92" rx="2" fill="#BDB7AC"/>
+      <rect x="394" y="24" width="11" height="126" rx="2" fill="#9A8055"/><rect x="407" y="62" width="11" height="88" rx="2" fill="#BDB7AC"/>
+      <rect x="442" y="12" width="11" height="138" rx="2" fill="#9A8055"/><rect x="455" y="52" width="11" height="98" rx="2" fill="#BDB7AC"/>
+      <rect x="490" y="42" width="11" height="108" rx="2" fill="#9A8055"/><rect x="503" y="80" width="11" height="70" rx="2" fill="#BDB7AC"/>
+      <rect x="538" y="34" width="12" height="116" rx="2" fill="#C6A874"/><rect x="552" y="70" width="12" height="80" rx="2" fill="#F2EDE4"/>
+
+      <!-- Month labels -->
+      <g font-size="10" font-family="monospace" fill="#8A8273" text-anchor="middle">
+        <text x="22" y="168">Jan</text><text x="70" y="168">Feb</text><text x="118" y="168">Mar</text><text x="166" y="168">Apr</text>
+        <text x="214" y="168">May</text><text x="262" y="168">Jun</text><text x="310" y="168">Jul</text><text x="358" y="168">Aug</text>
+        <text x="406" y="168">Sep</text><text x="454" y="168">Oct</text><text x="502" y="168">Nov</text><text x="551" y="168" fill="#C6A874" font-weight="700">Dec</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Right Card (5/12): Category & Rail Breakdown Donut -->
+  <g transform="translate(962, 282)">
+    <rect width="436" height="294" rx="20" fill="#181D1B" stroke="rgba(242,237,228,0.09)"/>
+    <text x="24" y="36" font-family="Georgia, serif" font-size="20" font-weight="600" fill="#F2EDE4">Category &amp; Rail Breakdown</text>
+    <text x="24" y="55" font-size="11.5" fill="#8A8273">Share across curated store pillars</text>
+    <rect x="336" y="20" width="76" height="24" rx="12" fill="#162420" stroke="rgba(198,168,116,0.3)"/>
+    <text x="374" y="36" font-size="10" font-family="monospace" fill="#C6A874" text-anchor="middle">4 PILLARS</text>
+
+    <!-- Donut Ring -->
+    <g transform="translate(112, 174)">
+      <circle r="56" fill="none" stroke="#C6A874" stroke-width="20" stroke-dasharray="145 352" transform="rotate(-90)"/>
+      <circle r="56" fill="none" stroke="#F2EDE4" stroke-width="20" stroke-dasharray="96 352" stroke-dashoffset="-148" transform="rotate(-90)"/>
+      <circle r="56" fill="none" stroke="#4E9F78" stroke-width="20" stroke-dasharray="54 352" stroke-dashoffset="-247" transform="rotate(-90)"/>
+      <circle r="56" fill="none" stroke="#7A6849" stroke-width="20" stroke-dasharray="46 352" stroke-dashoffset="-304" transform="rotate(-90)"/>
+      <text y="-6" font-size="10" fill="#8A8273" text-anchor="middle">GROSS GMV</text>
+      <text y="16" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#F2EDE4" text-anchor="middle">₹24.9L</text>
+    </g>
+
+    <!-- Legend -->
+    <g transform="translate(206, 128)" font-size="12">
+      <rect y="0" width="10" height="10" rx="2" fill="#C6A874"/><text x="18" y="9" fill="#F2EDE4">Electronics</text><text x="206" y="9" font-family="monospace" fill="#C6A874" text-anchor="end">42%</text>
+      <rect y="34" width="10" height="10" rx="2" fill="#F2EDE4"/><text x="18" y="43" fill="#F2EDE4">Watches</text><text x="206" y="43" font-family="monospace" fill="#D5CFC3" text-anchor="end">28%</text>
+      <rect y="68" width="10" height="10" rx="2" fill="#4E9F78"/><text x="18" y="77" fill="#F2EDE4">Fragrances</text><text x="206" y="77" font-family="monospace" fill="#4E9F78" text-anchor="end">16%</text>
+      <rect y="102" width="10" height="10" rx="2" fill="#7A6849"/><text x="18" y="111" fill="#F2EDE4">Home &amp; Carry</text><text x="206" y="111" font-family="monospace" fill="#8A8273" text-anchor="end">14%</text>
+    </g>
+  </g>
+
+  <!-- ROW 3: LIVE STOCK EDITOR + RECENT GLOBAL ORDERS + MANUAL LINK SLOTS -->
+  <!-- Card 1: Live Stock Quick-Editor -->
+  <g transform="translate(306, 594)">
+    <rect width="364" height="264" rx="20" fill="#181D1B" stroke="rgba(242,237,228,0.09)"/>
+    <text x="20" y="34" font-family="Georgia, serif" font-size="19" font-weight="600" fill="#F2EDE4">Live Stock Control</text>
+    <text x="344" y="34" font-size="11" fill="#C6A874" text-anchor="end">Edit All ›</text>
+
+    <g transform="translate(20, 62)">
+      <text y="16" font-size="12" font-weight="600" fill="#F2EDE4">Chronos 40mm Watch</text>
+      <text y="34" font-size="10.5" font-family="monospace" fill="#8A8273">SKU-W40 • Stock: 14</text>
+      <rect x="260" y="4" width="26" height="26" rx="8" fill="#111514" stroke="rgba(242,237,228,0.12)"/>
+      <text x="273" y="22" font-size="14" fill="#F2EDE4" text-anchor="middle">-</text>
+      <rect x="294" y="4" width="26" height="26" rx="8" fill="#111514" stroke="rgba(242,237,228,0.12)"/>
+      <text x="307" y="22" font-size="14" fill="#C6A874" text-anchor="middle">+</text>
+
+      <line y1="54" x2="324" y2="54" stroke="rgba(242,237,228,0.08)"/>
+      <text y="78" font-size="12" font-weight="600" fill="#F2EDE4">Studio ANC Headphones</text>
+      <text y="96" font-size="10.5" font-family="monospace" fill="#C86D51">SKU-E12 • 4 Low Alert</text>
+      <rect x="244" y="68" width="78" height="26" rx="13" fill="url(#brassBtn)"/>
+      <text x="283" y="85" font-size="11" font-weight="700" fill="#111514" text-anchor="middle">Restock</text>
+
+      <line y1="116" x2="324" y2="116" stroke="rgba(242,237,228,0.08)"/>
+      <text y="140" font-size="12" font-weight="600" fill="#F2EDE4">Santal &amp; Oud 100ml</text>
+      <text y="158" font-size="10.5" font-family="monospace" fill="#4E9F78">SKU-F09 • 68 In Vault</text>
+      <rect x="258" y="132" width="64" height="24" rx="12" fill="#162420" stroke="rgba(78,159,120,0.4)"/>
+      <text x="290" y="148" font-size="10.5" font-weight="600" fill="#4E9F78" text-anchor="middle">Synced</text>
+    </g>
+  </g>
+
+  <!-- Card 2: Recent Global Orders & Conversion -->
+  <g transform="translate(688, 594)">
+    <rect width="346" height="264" rx="20" fill="#181D1B" stroke="rgba(242,237,228,0.09)"/>
+    <text x="20" y="34" font-family="Georgia, serif" font-size="19" font-weight="600" fill="#F2EDE4">Recent Global Orders</text>
+    <text x="326" y="34" font-size="11" fill="#C6A874" text-anchor="end">View All ›</text>
+
+    <g transform="translate(20, 66)" font-size="12">
+      <text y="12" fill="#F2EDE4">IN India (INR)</text>
+      <text x="220" y="12" font-family="monospace" fill="#F2EDE4" text-anchor="end">₹18,400</text>
+      <rect x="234" y="-3" width="68" height="20" rx="10" fill="#F2EDE4"/><text x="268" y="11" font-size="10" font-weight="700" fill="#111514" text-anchor="middle">UPI</text>
+
+      <line y1="30" x2="306" y2="30" stroke="rgba(242,237,228,0.08)"/>
+      <text y="54" fill="#F2EDE4">US USA (USD)</text>
+      <text x="220" y="54" font-family="monospace" fill="#F2EDE4" text-anchor="end">$1,240</text>
+      <rect x="234" y="39" width="68" height="20" rx="10" fill="#C6A874"/><text x="268" y="53" font-size="10" font-weight="700" fill="#111514" text-anchor="middle">0% EMI</text>
+
+      <line y1="72" x2="306" y2="72" stroke="rgba(242,237,228,0.08)"/>
+      <text y="96" fill="#F2EDE4">AE UAE (AED)</text>
+      <text x="220" y="96" font-family="monospace" fill="#F2EDE4" text-anchor="end">AED 3,150</text>
+      <rect x="234" y="81" width="68" height="20" rx="10" fill="#111514" stroke="rgba(242,237,228,0.16)"/><text x="268" y="95" font-size="10" font-weight="600" fill="#D5CFC3" text-anchor="middle">3DS2</text>
+
+      <line y1="114" x2="306" y2="114" stroke="rgba(242,237,228,0.08)"/>
+      <text y="138" fill="#F2EDE4">GB UK (GBP)</text>
+      <text x="220" y="138" font-family="monospace" fill="#F2EDE4" text-anchor="end">£890</text>
+      <rect x="234" y="123" width="68" height="20" rx="10" fill="#111514" stroke="rgba(242,237,228,0.16)"/><text x="268" y="137" font-size="10" font-weight="600" fill="#D5CFC3" text-anchor="middle">3DS2</text>
+    </g>
+  </g>
+
+  <!-- Card 3: Manual Integration Slots (Link Only) -->
+  <g transform="translate(1052, 594)">
+    <rect width="346" height="264" rx="20" fill="#181D1B" stroke="rgba(242,237,228,0.09)"/>
+    <text x="20" y="34" font-family="Georgia, serif" font-size="19" font-weight="600" fill="#F2EDE4">Manual Link Slots</text>
+    <text x="326" y="34" font-size="10" font-family="monospace" fill="#C6A874" text-anchor="end">LINK ONLY</text>
+
+    <!-- Webhook Slot -->
+    <rect x="20" y="54" width="306" height="62" rx="14" fill="#111514" stroke="rgba(198,168,116,0.3)"/>
+    <text x="34" y="76" font-size="12" font-weight="600" fill="#F2EDE4">Webhook Dispatcher</text>
+    <rect x="272" y="62" width="40" height="20" rx="10" fill="#C6A874"/><circle cx="301" cy="72" r="7" fill="#111514"/>
+    <text x="34" y="99" font-size="10.5" fill="#8A8273">No code edits needed</text>
+    <text x="312" y="99" font-size="10.5" font-weight="600" fill="#C6A874" text-anchor="end">Link Endpoint ›</text>
+
+    <!-- Feedback API Slot -->
+    <rect x="20" y="126" width="306" height="62" rx="14" fill="#111514" stroke="rgba(242,237,228,0.12)"/>
+    <text x="34" y="148" font-size="12" font-weight="600" fill="#F2EDE4">Feedback API Project</text>
+    <rect x="272" y="134" width="40" height="20" rx="10" fill="#C6A874"/><circle cx="301" cy="144" r="7" fill="#111514"/>
+    <text x="34" y="171" font-size="10.5" fill="#8A8273">Verified review stream</text>
+    <text x="312" y="171" font-size="10.5" font-weight="600" fill="#C6A874" text-anchor="end">Configure Key ›</text>
+
+    <!-- + Custom Link Button -->
+    <rect x="20" y="200" width="306" height="44" rx="14" fill="#162420" stroke="rgba(198,168,116,0.35)" stroke-dasharray="4 3"/>
+    <text x="173" y="226" font-size="11.5" font-weight="600" fill="#C6A874" text-anchor="middle">+ Link External Project Endpoint</text>
+  </g>
+</svg>
