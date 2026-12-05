@@ -1,0 +1,493 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage[hidelinks]{hyperref}
+
+% Clean RaggedRight column type for narrow IEEE two-column tables
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+
+% Scoped list formatting so IEEEtran bibliography spacing remains untouched
+\setlist[itemize]{leftmargin=1.15em, itemsep=2pt, topsep=2pt, parsep=0pt}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=flexible,
+  keepspaces=true,
+  frame=tb,
+  rulecolor=\color{black},
+  captionpos=t,
+  xleftmargin=2pt,
+  xrightmargin=2pt,
+  aboveskip=6pt,
+  belowskip=6pt
+}
+
+\begin{document}
+
+\title{Software Requirements Specification for the ABS CODE Global E-Commerce Platform: Multi-Currency Architecture, Payment \& EMI Hub, Admin Console, Webhook Dispatcher, and Feedback API}
+
+\author{\IEEEauthorblockN{ABS CODE Systems Engineering \& Architecture Group}
+\IEEEauthorblockA{Division of Global Commerce \& Platform Integration, ABS CODE\\
+Baseline Specification v1.0 (Final) --- Document ID: SRS-ABSCODE-001 --- December 5, 2026\\
+Email: \texttt{abdulsalim432005@gmail.com}}}
+
+\maketitle
+
+\begin{abstract}
+This Software Requirements Specification (SRS) establishes the formal ISO/IEC/IEEE 29148:2018 and IEEE Std 830 engineering baseline for the ABS CODE Global E-Commerce Platform prior to system implementation. The specification defines an extensible, multi-category storefront (Electronics, Watches, Fragrances, Home \& Carry) adhering to the locked Deep Forest Slate (\texttt{\#121D19}), Warm Parchment (\texttt{\#EFE7DA}), and Antique Gold (\texttt{\#C4A16B}) visual design system with the ABS CODE brand emblem anchored top-left. Core engineering mandates include cross-device persistent cart synchronization, automated geo-localization across 150+ ISO-4217 currencies and regional VAT/GST/Sales Tax regimes, modular payment gateway adapters supporting 3DS2 cards, 0\% No-Cost and Bank EMI calculators, BNPL, UPI, and digital wallets, an eight-module Admin Command Center, an ACID transactional-outbox Webhook Dispatcher signed via HMAC-SHA256 with Dead-Letter Queue recovery, and a structured per-product Feedback Database exposed over REST and GraphQL APIs for external Feedback API consumer projects.
+\end{abstract}
+
+\begin{IEEEkeywords}
+E-Commerce Architecture, IEEE 29148 SRS, Multi-Currency Localization, EMI/BNPL Payment Hub, Admin Console, Transactional Outbox Webhooks, HMAC-SHA256, Product Feedback API.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+\subsection{Purpose and Software Engineering Governance}
+This document defines the complete functional, architectural, visual, data-modeling, interface, and non-functional requirements for the ABS CODE Global E-Commerce Platform (Version 1.0 Final Baseline). In compliance with ISO/IEC/IEEE 29148:2018 lifecycle governance~\cite{ieee29148,ieee830}, this SRS is frozen prior to application coding so every database migration, API contract, payment adapter, admin module, and responsive UI component traces unambiguously to verified requirement identifiers.
+
+Requirement priorities follow RFC 2119 conventions~\cite{rfc2119} summarized in Table~\ref{tab:prio}: \textbf{P0} (\textit{MUST / SHALL}) items are mandatory for Release 1.0 launch; \textbf{P1} (\textit{SHOULD}) items represent high-value Phase 1.x enhancements; and \textbf{P2} (\textit{COULD / FUTURE}) items specify forward-compatible schema and interface hooks.
+
+\begin{table}[htbp]
+\caption{Requirement Priority Classification and Baseline Mandates}
+\label{tab:prio}
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\columnwidth}{@{}P{0.85cm}P{1.85cm}Y@{}}
+\toprule
+\textbf{Prio} & \textbf{Keyword} & \textbf{Baseline Release Mandate} \\
+\midrule
+\textbf{P0} & MUST / SHALL & Mandatory core requirement for Release 1.0 verification and sign-off. \\
+\textbf{P1} & SHOULD & High-value capability scheduled for immediate Release 1.x iteration. \\
+\textbf{P2} & COULD & Future-proof architectural hook reserved in schemas and adapters. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Product Scope and Multi-Category Vision}
+ABS CODE is engineered as a modern, responsive, globally accessible multi-category e-commerce platform serving curated \textbf{Electronics}, \textbf{Watches}, \textbf{Fragrances}, and \textbf{Home \& Carry} collections. The platform integrates: (1) dynamic multi-currency pricing and localized taxation across global shipping zones; (2) flexible payment rails spanning Credit/Debit Cards, 0\% No-Cost and Bank EMI, BNPL, UPI, Apple Pay, Google Pay, and PayPal; (3) an operational eight-module Admin Command Center; (4) an enterprise-grade Webhook Dispatcher for real-time event automation; and (5) a persistent Product Feedback Database engineered specifically for external Feedback API consumer projects.
+
+\subsection{Stakeholder Personas and System Roles}
+System interactions are partitioned across five primary user personas detailed in Table~\ref{tab:personas}.
+
+\begin{table}[htbp]
+\caption{Platform User Personas and Operational Scopes}
+\label{tab:personas}
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\columnwidth}{@{}P{2.25cm}Y@{}}
+\toprule
+\textbf{Persona} & \textbf{Operational Scope \& System Goals} \\
+\midrule
+\textbf{Guest Shopper} & Browse multi-currency catalog, inspect live EMI plans, manage persistent guest cart, read verified reviews. \\
+\textbf{Registered Buyer} & Cross-device cart sync, global address book, Card/EMI/UPI/Wallet checkout, order tracking, verified feedback. \\
+\textbf{Store Admin} & Multi-module console: analytics, catalog/SKU CRUD, orders/RMA, tax/FX, EMI rules, moderation, DLQ replay, RBAC. \\
+\textbf{API Consumer} & Query structured product feedback, rating histograms, sentiment metrics, and dataset exports via scoped API keys. \\
+\textbf{Webhook Client} & Receive HMAC-SHA256 signed HTTPS events (\texttt{order.paid}, \texttt{feedback.created}, \texttt{cart.abandoned}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Definitions, Acronyms, and Abbreviations}
+To prevent ambiguity across engineering, security, and QA teams, standard terms used throughout this specification are defined as follows:
+\begin{itemize}
+  \item \textbf{ACID:} Atomicity, Consistency, Isolation, and Durability guarantees for relational database transactions.
+  \item \textbf{BNPL / EMI:} Buy Now, Pay Later and Equated Monthly Installments (0\% merchant-subvented No-Cost or bank-interest plans).
+  \item \textbf{DLQ:} Dead-Letter Queue storing webhook events that exhaust all automated retry attempts for manual replay.
+  \item \textbf{FX / ISO-4217:} Foreign Exchange conversion rates and three-letter international currency codes (e.g., \texttt{INR}, \texttt{USD}, \texttt{EUR}).
+  \item \textbf{HMAC-SHA256:} Keyed-hash message authentication code~\cite{hmac} used to verify webhook payload integrity and authenticity.
+  \item \textbf{PCI-DSS SAQ-A:} Payment Card Industry Data Security Standard Self-Assessment Questionnaire A for fully outsourced card fields~\cite{pcidss}.
+  \item \textbf{RMA / SKU:} Return Merchandise Authorization and Stock Keeping Unit.
+\end{itemize}
+
+\section{Overall System Description}
+
+\subsection{Product Perspective and Modular Architecture}
+The platform adopts a decoupled, API-first modular architecture illustrated in Fig.~\ref{fig:arch}. The storefront and admin portal utilize \textbf{Next.js} (App Router with SSR/ISR) in TypeScript and Tailwind CSS for sub-second edge rendering and SEO. Domain services (Auth/Cart, Payment/EMI Hub, Feedback API Hub, and Webhook Dispatcher) operate behind an OpenAPI 3.1~\cite{openapi} and GraphQL gateway backed by \textbf{PostgreSQL 16+} (ACID transactions, JSONB attributes, and \texttt{pgvector} readiness), \textbf{Redis 7} for sub-10\,ms cart/session state and token-bucket rate limiting, \textbf{BullMQ} for guaranteed asynchronous retries, \textbf{Meilisearch} for typo-tolerant multilingual search, and \textbf{S3 + CloudFront CDN} for global media delivery.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=0.45cm and 0.45cm,
+  box/.style={draw=black, rectangle, rounded corners=2pt, align=center, font=\scriptsize, minimum height=0.88cm, fill=white, line width=0.6pt},
+  core/.style={draw=black, rectangle, rounded corners=2pt, align=center, font=\scriptsize, minimum height=0.88cm, fill=black!7, line width=0.8pt},
+  arr/.style={-{Stealth[length=1.8mm]}, line width=0.55pt},
+  biarr/.style={{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, line width=0.55pt}
+]
+  \node[box, minimum width=4.8cm] (store) {\textbf{Storefront \& Admin Portal}\\Next.js SSR/ISR + TypeScript + Tailwind};
+  \node[box, minimum width=4.8cm, right=0.6cm of store] (cdn) {\textbf{Global CDN \& Geo-Edge Router}\\150+ Currencies $|$ Live FX $|$ i18n $|$ Tax};
+  \node[box, minimum width=4.8cm, right=0.6cm of cdn] (ext) {\textbf{External API \& Webhook Clients}\\Feedback Consumers \& Partner ERPs};
+
+  \node[core, minimum width=3.55cm, below=0.95cm of store, xshift=-0.65cm] (auth) {\textbf{Auth, RBAC \& Cart Engine}\\Argon2id/OAuth2 + Redis};
+  \node[core, minimum width=3.55cm, right=0.45cm of auth] (pay) {\textbf{Payment \& EMI Hub}\\3DS2/0\% EMI/BNPL/UPI};
+  \node[core, minimum width=3.55cm, right=0.45cm of pay] (fb) {\textbf{Feedback API Hub}\\REST/GraphQL + RateLimit};
+  \node[core, minimum width=3.55cm, right=0.45cm of fb] (wh) {\textbf{Webhook Dispatcher}\\HMAC-SHA256 + 7x DLQ};
+
+  \node[box, minimum width=4.8cm, below=0.95cm of auth, xshift=0.65cm] (pg) {\textbf{PostgreSQL 16+ Primary Store}\\ACID Orders, Catalog, Feedbacks};
+  \node[box, minimum width=4.8cm, right=0.6cm of pg] (ob) {\textbf{Transactional Outbox \& Redis}\\Zero-Loss Events + Cart/FX Cache};
+  \node[box, minimum width=4.8cm, right=0.6cm of ob] (srch) {\textbf{Search \& Media Delivery}\\Meilisearch + S3 + CloudFront};
+
+  \draw[arr] (store.south) -- ++(0,-0.25) -| (auth.north);
+  \draw[arr] ([xshift=0.45cm]store.south) -- ++(0,-0.42) -| ([xshift=-0.35cm]pay.north);
+  \draw[arr] (cdn.south) -- ++(0,-0.25) -| ([xshift=0.35cm]pay.north);
+  \draw[arr] ([xshift=-0.45cm]ext.south) -- ++(0,-0.25) -| (fb.north);
+  \draw[biarr] ([xshift=0.45cm]ext.south) -- ++(0,-0.42) -| (wh.north);
+
+  \draw[arr] (auth.south) -- ++(0,-0.25) -| ([xshift=-0.45cm]pg.north);
+  \draw[arr] (pay.south) -- ++(0,-0.42) -| ([xshift=0.45cm]pg.north);
+  \draw[arr] ([xshift=-0.35cm]fb.south) -- ++(0,-0.25) -| ([xshift=-0.45cm]ob.north);
+  \draw[arr] (wh.south) -- ++(0,-0.42) -| ([xshift=0.45cm]ob.north);
+  \draw[arr] ([xshift=0.35cm]fb.south) -- ++(0,-0.60) -| (srch.north);
+\end{tikzpicture}
+\caption{High-level modular system architecture integrating the Next.js storefront/admin interfaces, global geo-currency edge routing, Payment/EMI adapters, transactional-outbox Webhook Dispatcher, and external Feedback API Hub.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Design Constraints and Operating Assumptions}
+All payment card entry fields MUST use hosted tokenization (Stripe Elements, Razorpay Checkout, or Adyen Drop-in) to maintain strict \textbf{PCI-DSS v4.0 SAQ-A} compliance~\cite{pcidss} without storing raw PAN or CVV data on ABS CODE infrastructure. All monetary amounts SHALL be persisted as 64-bit integers in minor currency units (e.g., paise or cents) alongside explicit ISO-4217 currency codes and transaction-time FX rate snapshots. External data processing MUST enforce TLS 1.3 encryption in transit and honor GDPR/CCPA consent controls.
+
+\section{Visual Brand, Design System \& Responsive UI}
+
+\subsection{Storefront Color Tokens and Contrast Compliance}
+The storefront UI is locked to the editorial Forest Slate, Warm Parchment, and Antique Gold design system (documented in the reference visual specification \texttt{ABS\_CODE\_Theme\_Laptop\_Design.jpg}). High-contrast parchment (\texttt{\#EFE7DA}) and cream ivory (\texttt{\#EFE9DD}) elements over deep forest surfaces (\texttt{\#121D19}) ensure WCAG 2.1 Level AA/AAA readability~\cite{wcag} across all viewports (Table~\ref{tab:tokens}).
+
+\begin{table}[htbp]
+\caption{Storefront Design System Tokens and WCAG 2.1 Contrast}
+\label{tab:tokens}
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\columnwidth}{@{}P{2.15cm}P{1.2cm}YP{1.55cm}@{}}
+\toprule
+\textbf{CSS Token} & \textbf{Hex} & \textbf{Semantic Usage} & \textbf{WCAG 2.1} \\
+\midrule
+\texttt{--bg-forest} & \texttt{\#121D19} & Primary canvas, top navbar, dark bands & Base Canvas \\
+\texttt{--bg-pine} & \texttt{\#182420} & Elevated cards/modals (vs.\ Ivory) & 13.2:1 AAA \\
+\texttt{--bg-parchment} & \texttt{\#EFE7DA} & Value-prop strip (Shipping, EMI, API) & Light Band \\
+\texttt{--accent-gold} & \texttt{\#C4A16B} & Primary CTAs, borders, ABS CODE logo & 7.1:1 AAA \\
+\texttt{--text-ivory} & \texttt{\#EFE9DD} & Serif headlines \& dark-mode body copy & 14.3:1 AAA \\
+\texttt{--text-ink} & \texttt{\#121D19} & Primary copy on \texttt{\#EFE7DA} strips & 14.1:1 AAA \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Typography Scale and Top-Left Brand Emblem}
+Display headings (\textit{Curated Multi-Category Commerce}, section titles, and \texttt{01-04} editorial callouts) SHALL render in \textbf{Playfair Display / Cormorant Garamond} (weights 500--700) using fluid CSS \texttt{clamp()} scaling. Navigation, prices, currency switchers (\texttt{INR} / \texttt{USD}), and checkout controls SHALL use \textbf{DM Sans / Inter}. Developer webhook logs and API keys SHALL render in \textbf{JetBrains Mono}. The \textbf{ABS CODE} emblem (bold ``A'', upward sweeping arrow, swoosh, and wordmark) is rendered in Antique Gold (\texttt{\#C4A16B}) and Cream Ivory (\texttt{\#EFE9DD}), exported as crisp SVG, and anchored in the top-left header corner (minimum height 32\,px on mobile, 40\,px on desktop).
+
+\subsection{Multi-Device Responsive Breakpoints}
+Layout grids and touch ergonomics SHALL adapt across four standardized viewport tiers summarized in Table~\ref{tab:breakpoints}.
+
+\begin{table}[htbp]
+\caption{Responsive Viewport Breakpoints and Layout Rules}
+\label{tab:breakpoints}
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\columnwidth}{@{}P{1.25cm}P{1.6cm}Y@{}}
+\toprule
+\textbf{Tier} & \textbf{Width} & \textbf{Grid \& Interaction Specification} \\
+\midrule
+\textbf{Mobile} & 320--639\,px & 1-col cards, hamburger drawer, sticky bottom CTA, $\ge 44\times 44$\,px touch targets. \\
+\textbf{Tablet} & 640--1023\,px & 2-col grid, slide-over cart drawer, numeric keypads for PIN/OTP/Card entry. \\
+\textbf{Laptop} & 1024--1439\,px & 3-col catalog, split-pane checkout, full navbar with inline category links. \\
+\textbf{Desktop} & 1440+\,px & 4-col grid inside 1380\,px max container, \texttt{Cmd+K} instant search palette. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Functional Requirements Specification}
+
+\subsection{Authentication and Role-Based Access Control (FR-1)}
+\begin{itemize}
+  \item \textbf{[FR-1.1 | P0] Multi-Modal Auth:} Platform SHALL support email/password (Argon2id hashing), OAuth 2.0/OIDC (Google, Apple, GitHub), magic links, and WebAuthn Passkeys.
+  \item \textbf{[FR-1.2 | P0] Atomic Cart Merge:} Upon login or registration, anonymous Redis guest cart items and saved wishlists SHALL merge atomically into the authenticated user's PostgreSQL cart.
+  \item \textbf{[FR-1.3 | P0] Granular RBAC:} Enforce scoped permissions across \texttt{GUEST}, \texttt{CUSTOMER}, \texttt{SUPPORT\_AGENT}, \texttt{OPS\_MANAGER}, \texttt{STORE\_ADMIN}, and \texttt{API\_DEVELOPER} roles.
+\end{itemize}
+
+\subsection{Multi-Category Catalog and Inventory (FR-2)}
+\begin{itemize}
+  \item \textbf{[FR-2.1 | P0] Multi-Category Hierarchy:} Support curated collections (\textbf{Electronics}, \textbf{Watches}, \textbf{Fragrances}, \textbf{Home \& Carry}) with dynamic JSONB specification attributes.
+  \item \textbf{[FR-2.2 | P0] Multi-Variant SKUs:} Each product SHALL support unlimited finish, size, capacity, and edition variants with independent SKUs, weights, and HS customs codes.
+  \item \textbf{[FR-2.3 | P0] Inventory TTL Locking:} Checkout initiation SHALL reserve SKU stock for 10 minutes via Redis/PostgreSQL pessimistic locking to prevent overselling.
+  \item \textbf{[FR-2.4 | P0] Faceted Discovery:} Provide instant filtering by category, converted currency price range, \texttt{0\% EMI} eligibility, stock status, and minimum feedback rating.
+\end{itemize}
+
+\subsection{Persistent Shopping Cart Engine (FR-3)}
+\begin{itemize}
+  \item \textbf{[FR-3.1 | P0] Dual Cart Interface:} Provide an animated slide-over cart drawer accessible globally alongside a dedicated \texttt{/cart} route.
+  \item \textbf{[FR-3.2 | P0] Cross-Device Persistence:} Guest carts persist 30 days via signed HTTP-only cookies + Redis; authenticated carts synchronize in PostgreSQL across all logged-in devices.
+  \item \textbf{[FR-3.3 | P0] Live Pricing \& EMI Preview:} Compute real-time subtotals, promo/coupon rules, regional tax estimates, and lowest monthly EMI installment.
+  \item \textbf{[FR-3.4 | P1] Abandonment Hook:} Support ``Save for Later'' and emit \texttt{cart.abandoned} to the Webhook Dispatcher after configurable inactivity.
+\end{itemize}
+
+\subsection{Global Accessibility, Localization \& Geo-Routing (FR-4)}
+\begin{itemize}
+  \item \textbf{[FR-4.1 | P0] Geo-IP \& Region Switcher:} Detect buyer country at the CDN edge on initial request and provide a persistent navbar switcher (\texttt{INR} / \texttt{USD} / \texttt{EUR} / \texttt{GBP}+).
+  \item \textbf{[FR-4.2 | P0] 150+ Currency FX Engine:} Refresh live ISO-4217 FX rates every 15 minutes in Redis with locale-aware formatting and psychological rounding.
+  \item \textbf{[FR-4.3 | P1] i18n \& RTL Support:} Externalize UI copy into ICU/JSON translation bundles supporting both LTR and RTL scripts.
+  \item \textbf{[FR-4.4 | P0] Global Tax \& Shipping:} Compute VAT (EU/UK), GST (India/AU/SG), and Sales Tax (US/CA) dynamically; quote international carriers (DHL, FedEx, UPS, Shiprocket).
+\end{itemize}
+
+\subsection{Checkout, Global Payments \& EMI Hub (FR-5)}
+The checkout engine SHALL implement an extensible \textbf{Payment Gateway Adapter} pattern routing transactions automatically by buyer geography and currency across Stripe, Razorpay, Adyen, and PayPal (Table~\ref{tab:payments}).
+\begin{itemize}
+  \item \textbf{[FR-5.1 | P0] Idempotent Transactions:} Every payment intent SHALL include a client-generated UUID \texttt{Idempotency-Key} preventing duplicate charges on network retries.
+  \item \textbf{[FR-5.2 | P0] Interactive EMI Calculator:} Display \texttt{0\% No-Cost EMI} and standard bank card EMI plans (3, 6, 9, 12, 18, 24 months) with monthly installment, APR, and total payable breakdowns.
+  \item \textbf{[FR-5.3 | P0] 3DS2 Cards, UPI \& Digital Wallets:} Support Visa, Mastercard, Amex, RuPay, Discover (3DS2 tokenized), UPI QR/Intent, Apple Pay, Google Pay, PayPal, and BNPL providers.
+  \item \textbf{[FR-5.4 | P2] Regional Bank \& Instant Rails:} Support NetBanking, SEPA, ACH, and Faster Payments with pluggable adapter hooks for Pix and iDEAL.
+\end{itemize}
+
+\begin{table}[htbp]
+\caption{Global Payment Methods, EMI \& Adapter Coverage}
+\label{tab:payments}
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\columnwidth}{@{}P{1.45cm}YP{2.05cm}@{}}
+\toprule
+\textbf{Category} & \textbf{Supported Rails \& Capabilities} & \textbf{Adapter} \\
+\midrule
+\textbf{Cards} & Visa, Mastercard, Amex, RuPay, Discover with 3DS2 \& tokenization. & Stripe / Razorpay / Adyen \\
+\textbf{EMI / BNPL} & No-Cost \& Bank Card EMI (3--24 mo); Klarna, Affirm, Afterpay, Simpl. & Razorpay EMI / Stripe \\
+\textbf{Digital Pay} & UPI (QR \& Intent: GPay, PhonePe, Paytm), Apple Pay, Google Pay, PayPal. & Native SDKs + Gateways \\
+\textbf{Bank Rails} & Indian NetBanking (50+ banks), SEPA (EU), ACH (US), Faster Payments (UK). & Adyen / Stripe / Razorpay \\
+\textbf{Future Rail} & Pluggable adapter interface for regional instant rails (Pix, iDEAL). & Adapter Interface (P2) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Order Lifecycle, Invoices \& Fulfillment (FR-6)}
+\begin{itemize}
+  \item \textbf{[FR-6.1 | P0] Deterministic State Machine:} Orders SHALL transition strictly via validated states: \texttt{CREATED -> PAYMENT\_PENDING -> PAID -> PROCESSING -> PACKED -> SHIPPED -> DELIVERED -> RETURNED/REFUNDED}.
+  \item \textbf{[FR-6.2 | P0] Multi-Currency Tax Invoices:} Auto-generate downloadable PDF invoices recording FX rate snapshots, EMI/gateway IDs, and regional VAT/GST registration details.
+  \item \textbf{[FR-6.3 | P0] RMA \& Refund Reconciliation:} Support full/partial refunds and Return Merchandise Authorizations synced with payment adapters and stock restocking.
+\end{itemize}
+
+\subsection{Webhook Dispatcher \& Event Hub (FR-7)}
+A dedicated \textbf{Webhook Dispatcher} subsystem is built into the core platform so internal modules, ERPs, and external developer applications receive reliable, verifiable real-time event notifications.
+\begin{itemize}
+  \item \textbf{[FR-7.1 | P0] Transactional Outbox:} Domain commits (order paid, shipment updated, feedback created) SHALL insert an outbox event within the same PostgreSQL ACID transaction.
+  \item \textbf{[FR-7.2 | P0] Event Subscriptions:} Support granular and wildcard topics: \texttt{order.*}, \texttt{payment.succeeded}, \texttt{payment.failed}, \texttt{emi.authorized}, \texttt{cart.abandoned}, \texttt{inventory.low\_stock}, \texttt{shipment.dispatched}, \texttt{feedback.created}, and \texttt{feedback.updated}.
+  \item \textbf{[FR-7.3 | P0] HMAC-SHA256 Signing:} Sign every HTTPS POST delivery with header \texttt{X-ABSCODE-Signature: t=<unix\_ts>,v1=<hmac\_sha256>} using rotating per-endpoint secrets.
+  \item \textbf{[FR-7.4 | P0] Backoff, Circuit Breaker \& DLQ:} Retry failed deliveries (non-2xx or $>5$\,s timeout) across 7 exponential intervals (30\,s to 12\,h); route exhausted events to a Dead-Letter Queue (DLQ) with 1-click admin replay.
+\end{itemize}
+
+\subsection{Product Feedback DB \& Dedicated Feedback API (FR-8)}
+Every product's customer feedback is persisted in a structured relational database engineered to power both storefront social proof and external \textbf{Feedback API projects} via secure REST and GraphQL endpoints.
+\begin{itemize}
+  \item \textbf{[FR-8.1 | P0] Structured Per-Product Capture:} Store 1--5 star rating, \texttt{sub\_ratings} JSONB (quality, value, delivery), title, body, media URLs, \texttt{verified\_purchase} flag linked to \texttt{order\_item\_id}, locale, and merchant reply.
+  \item \textbf{[FR-8.2 | P0] Materialized Aggregates:} Maintain atomic \texttt{avg\_rating}, \texttt{review\_count}, and 1--5 star histogram fields on \texttt{products} for sub-10\,ms storefront reads.
+  \item \textbf{[FR-8.3 | P0] External Project APIs:} Expose paginated, filterable endpoints (\texttt{/api/v1/feedbacks}, \texttt{/api/v1/products/\{id\}/feedbacks}, \texttt{/api/v1/feedbacks/stats}, \texttt{/api/v1/feedbacks/export}) with OpenAPI 3.1 docs.
+  \item \textbf{[FR-8.4 | P0] API Keys, CORS \& Rate Limits:} Issue scoped API keys (\texttt{feedback:read}, \texttt{feedback:write}, \texttt{feedback:analytics}) with per-project CORS allowlists and Redis token-bucket throttling (120 req/min default).
+  \item \textbf{[FR-8.5 | P1] Sentiment \& Webhook Bridge:} Reserve \texttt{sentiment\_score} ($-1.0$ to $+1.0$) and \texttt{extracted\_topics[]} columns; automatically emit \texttt{feedback.created} and \texttt{feedback.updated} webhooks on write.
+\end{itemize}
+
+\subsection{Multi-Module Admin Command Center (FR-9)}
+A dedicated, role-protected Admin Console (\texttt{/admin}) SHALL provide comprehensive operational control across eight integrated modules:
+\begin{itemize}
+  \item \textbf{[FR-9.1 | P0] Executive Analytics Overview:} Live GMV, multi-currency revenue breakdown, conversion funnel, AOV, and payment rail distribution (Cards vs.\ 0\% EMI vs.\ UPI/Wallets).
+  \item \textbf{[FR-9.2 | P0] Catalog, Variants \& Inventory Manager:} Multi-category product CRUD, variant SKU matrix editor, bulk CSV/JSON import/export, and low-stock alert thresholds.
+  \item \textbf{[FR-9.3 | P0] Order Fulfillment, Invoices \& RMA Console:} Order queue filtering, state-machine transition controls, carrier tracking sync, partial/full refunds, and return/RMA approvals.
+  \item \textbf{[FR-9.4 | P0] Promotions, Tax \& Shipping Zone Engine:} Coupon builder (percentage, flat, BOGO, country exclusions), regional VAT/GST/Sales Tax matrices, and global carrier rate rules.
+  \item \textbf{[FR-9.5 | P0] Payment Gateways, EMI Plans \& FX Control:} Toggle Stripe/Razorpay/Adyen/PayPal adapters, configure bank/no-cost EMI tenure tables (3--24 mo), and monitor live FX rates.
+  \item \textbf{[FR-9.6 | P0] Feedback Moderation \& API Key Portal:} Review moderation queue (approve, flag, reply), verified-buyer audit, scoped \texttt{feedback\_api\_keys} generator, CORS editor, and dataset exporter.
+  \item \textbf{[FR-9.7 | P0] Webhook Dispatcher \& DLQ Inspector:} Endpoint registration, secret rotation, live HTTP delivery latency logs, circuit-breaker status, and 1-click DLQ event replay.
+  \item \textbf{[FR-9.8 | P0] RBAC Staff Management \& Audit Logs:} Admin role assignment and immutable, tamper-evident audit logs recording every state change with actor, IP, and timestamp.
+\end{itemize}
+
+\subsection{Future-Proof Extensibility Hooks (FR-10)}
+\begin{itemize}
+  \item \textbf{[FR-10.1 | P2] Vector Search \& PWA Hooks:} Reserve PostgreSQL \texttt{pgvector} embedding column for semantic product discovery and Service Worker manifest for mobile PWA installability.
+\end{itemize}
+
+\FloatBarrier
+\section{Database Schema \& Data Modeling}
+The primary relational store uses PostgreSQL 16+ with UUIDv7 primary keys, composite B-Tree indexes for cursor pagination, GIN indexes for JSONB attributes, and minor-unit 64-bit integer financials (Table~\ref{tab:schema}).
+
+\begin{table*}[t]
+\caption{Core PostgreSQL 16+ Entities, Primary Columns, and Indexing Strategy}
+\label{tab:schema}
+\centering
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}P{3.6cm}YY@{}}
+\toprule
+\textbf{Entity / Table} & \textbf{Primary Columns} & \textbf{Indexes \& Engineering Role} \\
+\midrule
+\texttt{users} & \texttt{id, email, password\_hash, role, locale, currency} & \texttt{UNIQUE(email)}; RBAC roles \& geo defaults. \\
+\texttt{products} \& \texttt{variants} & \texttt{id, slug, category, base\_price\_minor, avg\_rating, sku, attrs\_jsonb, stock\_qty} & \texttt{GIN(attrs\_jsonb)}, \texttt{UNIQUE(sku)}; catalog \& rating aggregates. \\
+\texttt{carts} \& \texttt{cart\_items} & \texttt{id, user\_id, guest\_token, currency, variant\_id, qty} & \texttt{INDEX(guest\_token, user\_id)}; persistent cross-device sync. \\
+\texttt{orders} \& \texttt{order\_items} & \texttt{id, order\_no, status, currency, fx\_rate, subtotal, tax, total} & \texttt{UNIQUE(order\_no)}; immutable multi-currency order ledger. \\
+\texttt{payments\_emi} & \texttt{id, order\_id, gateway, method\_type, emi\_months, idempotency\_key} & \texttt{UNIQUE(idempotency\_key)}; idempotent Card/EMI/UPI state. \\
+\texttt{product\_feedbacks} & \texttt{id, product\_id, order\_item\_id, rating, sub\_ratings, verified\_purchase, sentiment\_score} & \texttt{INDEX(product\_id, rating, created\_at)}; Feedback API store. \\
+\texttt{feedback\_api\_keys} & \texttt{id, project\_name, key\_hash, scopes, cors\_origins, rate\_limit\_rpm} & \texttt{UNIQUE(key\_hash)}; external project authentication \& quotas. \\
+\texttt{webhook\_endpoints} & \texttt{id, url, secret\_enc, events, circuit\_state, is\_active} & \texttt{INDEX(is\_active)}; subscriber registry \& circuit state. \\
+\texttt{webhook\_outbox} / \texttt{dlq} & \texttt{id, event\_type, payload, attempt\_no, http\_status, next\_retry\_at, dlq\_flag} & \texttt{INDEX(status, next\_retry\_at)}; zero-loss outbox \& DLQ replay. \\
+\texttt{admin\_audit\_logs} & \texttt{id, actor\_id, action, resource\_type, resource\_id, diff\_jsonb, ip\_addr, created\_at} & \texttt{INDEX(actor\_id, created\_at)}; immutable compliance trail. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\FloatBarrier
+\section{External Interfaces \& Integration Contracts}
+
+\subsection{Product Feedback REST API Endpoint Matrix}
+External Feedback API projects authenticate via \texttt{Authorization: Bearer <api\_key>} or \texttt{X-API-Key} headers and consume standardized cursor-paginated JSON envelopes (Table~\ref{tab:fbapi}).
+
+\begin{table}[htbp]
+\caption{Product Feedback REST API Endpoints and Scopes}
+\label{tab:fbapi}
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\columnwidth}{@{}P{3.05cm}P{1.65cm}Y@{}}
+\toprule
+\textbf{Method \& Endpoint} & \textbf{Scope} & \textbf{Query \& Response Behavior} \\
+\midrule
+\texttt{GET /api/v1/products/\allowbreak\{id\}/feedbacks} & \texttt{public} & Cursor-paginated reviews; filter by rating \& verified status. \\
+\texttt{GET /api/v1/\allowbreak feedbacks} & \texttt{feedback:\allowbreak read} & Cross-catalog stream for external analytics \& ML pipelines. \\
+\texttt{GET /api/v1/\allowbreak feedbacks/stats} & \texttt{feedback:\allowbreak read} & Mean rating, 1--5 star histogram, and sentiment KPIs. \\
+\texttt{POST /api/v1/\allowbreak feedbacks} & \texttt{feedback:\allowbreak write} & Submit review; auto-verifies \texttt{order\_item\_id} ownership. \\
+\texttt{GET /api/v1/\allowbreak feedbacks/export} & \texttt{feedback:\allowbreak analytics} & Stream JSONL/CSV dataset filtered by date range. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Outbound Webhook Payload and HMAC Contract}
+Consumers verify event authenticity by computing HMAC-SHA256~\cite{hmac} over \texttt{<timestamp>.<raw\_body>} using their endpoint signing secret and checking constant-time equality against \texttt{v1} within a 300-second replay tolerance window (Listing~\ref{lst:webhook}).
+
+\begin{lstlisting}[caption={Outbound Webhook HTTP Envelope and HMAC-SHA256 Header},label={lst:webhook}]
+POST https://consumer.example.com/webhooks/abscode
+X-ABSCODE-Event: feedback.created
+X-ABSCODE-Delivery: whd_01JFK9X2M8P4Q7R9
+X-ABSCODE-Signature: t=1796456100,v1=8f4c2e19a7b0d5...
+{
+  "id": "evt_01JFK9X2M6",
+  "version": "2026-12-05",
+  "type": "feedback.created",
+  "data": {
+    "feedback_id": "fb_9842a10c",
+    "product_id": "p_104",
+    "rating": 5,
+    "verified_purchase": true,
+    "currency": "INR",
+    "sentiment_score": 0.94
+  }
+}
+\end{lstlisting}
+
+\FloatBarrier
+\section{Non-Functional Requirements}
+System quality attributes, measurable Service Level Objectives (SLOs), and automated verification gates are consolidated in Table~\ref{tab:nfr}.
+
+\begin{table}[htbp]
+\caption{Non-Functional Quality Attributes and Verification Gates}
+\label{tab:nfr}
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\columnwidth}{@{}P{1.75cm}YP{2.05cm}@{}}
+\toprule
+\textbf{Attribute} & \textbf{Quantitative Target (SLO)} & \textbf{Verification} \\
+\midrule
+\textbf{Performance} & LCP $\le 1.8$\,s, INP $\le 100$\,ms, CLS $\le 0.05$; Store API p95 $< 180$\,ms; Feedback API p95 $< 100$\,ms. & Lighthouse CI \& k6 load suite \\
+\textbf{Security} & TLS 1.3, PCI-DSS SAQ-A, Argon2id, HMAC webhooks, CSP/CORS, OWASP Top 10. & SAST/DAST \& pen-test audit \\
+\textbf{Availability} & 99.95\% monthly uptime, zero-downtime blue/green deploys, RPO $\le 5$\,min backups. & Multi-AZ failover drills \\
+\textbf{Accessibility} & WCAG 2.1 Level AA compliance, visible focus rings, full ARIA semantics. & axe-core CI \& keyboard audit \\
+\textbf{Scalability} & Stateless horizontal container scaling, Redis cluster, PostgreSQL read replicas. & Burst 1,000+ RPS benchmark \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+\section{SDLC Delivery Plan, Traceability \& Sign-Off}
+
+\subsection{Six-Phase Engineering Execution Roadmap}
+Project execution follows six gated engineering phases: \textbf{Phase 1 (Current)} locks this IEEE 29148 SRS and visual design system; \textbf{Phase 2} finalizes system tooling, responsive wireframes, OpenAPI 3.1 specifications, and SQL DDL migrations; \textbf{Phase 3} builds the Next.js storefront, Admin Command Center, authentication, multi-currency catalog, persistent cart, and order engine; \textbf{Phase 4} integrates Payment/EMI adapters, Webhook Dispatcher, and Feedback API Hub; \textbf{Phase 5} executes Playwright E2E, k6 load, and OWASP/WCAG compliance audits; and \textbf{Phase 6} deploys globally over multi-region CDN with OpenTelemetry alerting.
+
+\subsection{Requirement Traceability Matrix (RTM)}
+Table~\ref{tab:rtm} maps every core platform capability to its governing SRS requirement IDs, database/interface artifacts, and verification gates.
+
+\begin{table}[htbp]
+\caption{End-to-End Requirement Traceability Matrix}
+\label{tab:rtm}
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\columnwidth}{@{}P{2.25cm}YP{1.75cm}@{}}
+\toprule
+\textbf{Capability \& IDs} & \textbf{Schema / Interface Artifact} & \textbf{Test Gate} \\
+\midrule
+\textbf{Brand \& UI}\newline(Sec.~III) & CSS Design Tokens, Top-Left SVG Logo & Visual diff \& axe-core \\
+\textbf{Persistent Cart}\newline(FR-1.2, FR-3) & \texttt{carts}, Redis session store, \texttt{/cart} & Cross-device E2E \\
+\textbf{Global Geo/FX}\newline(FR-4.1--4.4) & \texttt{orders}, Geo-Edge FX \& Tax svc & Geo-IP \& tax matrix \\
+\textbf{Cards/EMI/Pay}\newline(FR-5, FR-6) & \texttt{payments\_emi}, Gateway Adapters & 3DS2 \& EMI sandbox \\
+\textbf{Webhook Hub}\newline(FR-7, List.~\ref{lst:webhook}) & \texttt{webhook\_outbox}, DLQ worker & HMAC \& retry chaos \\
+\textbf{Feedback API}\newline(FR-8, Tab.~\ref{tab:fbapi}) & \texttt{product\_feedbacks}, API Keys & OpenAPI \& rate test \\
+\textbf{Admin Console}\newline(FR-9.1--9.8) & \texttt{/admin}, \texttt{admin\_audit\_logs} & RBAC \& E2E ops \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Phase 1 Formal Baseline Sign-Off}
+Formal sign-off records locking Version 1.0 of this specification are documented in Table~\ref{tab:signoff}.
+
+\begin{table}[htbp]
+\caption{IEEE 29148 Baseline Approval Record}
+\label{tab:signoff}
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\columnwidth}{@{}P{1.95cm}YP{2.15cm}@{}}
+\toprule
+\textbf{Role} & \textbf{Artifact Scope} & \textbf{Status \& Date} \\
+\midrule
+\textbf{Product Owner} & Visual Design Cover, Admin Scope \& SRS & FINAL REVIEW\newline 2026-12-05 \\
+\textbf{Lead Architect} & IEEE 29148 LaTeX \& PDF SRS v1.0 & LOCKED v1.0\newline 2026-12-05 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+\begin{thebibliography}{9}
+\bibitem{ieee29148}
+ISO/IEC/IEEE 29148:2018, \emph{Systems and software engineering --- Life cycle processes --- Requirements engineering}, IEEE Standards Association, 2018.
+
+\bibitem{ieee830}
+IEEE Std 830-1998, \emph{IEEE Recommended Practice for Software Requirements Specifications}, IEEE Computer Society, 1998.
+
+\bibitem{rfc2119}
+S.~Bradner, \emph{Key words for use in RFCs to Indicate Requirement Levels}, IETF RFC 2119 (BCP 14), 1997.
+
+\bibitem{pcidss}
+PCI Security Standards Council, \emph{Payment Card Industry Data Security Standard (PCI-DSS) v4.0 SAQ-A}, 2024.
+
+\bibitem{wcag}
+W3C, \emph{Web Content Accessibility Guidelines (WCAG) 2.1}, World Wide Web Consortium Recommendation, 2023.
+
+\bibitem{hmac}
+H.~Krawczyk, M.~Bellare, and R.~Canetti, \emph{HMAC: Keyed-Hashing for Message Authentication}, IETF RFC 2104, 1997.
+
+\bibitem{openapi}
+OpenAPI Initiative, \emph{OpenAPI Specification Version 3.1.0}, Linux Foundation, 2021.
+\end{thebibliography}
+
+\end{document}
