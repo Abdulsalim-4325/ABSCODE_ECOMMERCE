@@ -2,12 +2,11 @@
 
 Personal, globally accessible multi-category e-commerce platform (`Electronics`, `Watches`, `Fragrances`, `Home & Carry`) with multi-currency localization, flexible global payments and 0% / bank EMI options, an 8-module Admin Command Center, an HMAC-SHA256 Webhook Dispatcher, and a dedicated Product Feedback Database & REST/GraphQL API.
 
-## Phase 1 Baseline Artifacts (`docs/` & `admin/`)
+## Separated Frontend & Baseline Artifacts
 
-- [ABS_CODE_Ecommerce_SRS.tex](docs/ABS_CODE_Ecommerce_SRS.tex) — ISO/IEC/IEEE 29148:2018 & IEEE Std 830 LaTeX (`IEEEtran`) SRS source (v1.0 Final)
-- [ABS_CODE_Theme_Laptop_Design.jpg](docs/ABS_CODE_Theme_Laptop_Design.jpg) — Finalized storefront visual cover (`#121D19` Forest Slate, `#EFE7DA` Warm Parchment, `#C4A16B` Antique Gold)
-- [logo.png](docs/logo.png) — Original ABS CODE logo recolored to website Forest Green & Antique Gold theme
-- [admin/index.html](admin/index.html), [admin/styles.css](admin/styles.css), [admin/app.js](admin/app.js) — Separated HTML, CSS, and JS files for the ABS CODE Admin Console (Laptop + Phone bottom island with icons + text, Obsidian/Forest/Brass theme)
+- **Main Storefront (`./`):** [index.html](index.html), [styles.css](styles.css), [app.js](app.js) — Editorial 3D storefront (`Three.js`), split-screen 360° product studio, region/currency/VAT localization, multi-method 2FA verification, Luhn/BIN/3DS2 + 0% EMI checkout, and live sync with Admin via `abscode_console_state_v3`
+- **Admin Console (`admin/`):** [admin/index.html](admin/index.html), [admin/styles.css](admin/styles.css), [admin/app.js](admin/app.js) — Operations dashboard (Laptop + Phone bottom island with icons & text, Obsidian/Forest/Brass theme)
+- **Specs & Brand Assets (`docs/`):** [ABS_CODE_Ecommerce_SRS.tex](docs/ABS_CODE_Ecommerce_SRS.tex), [ABS_CODE_Theme_Laptop_Design.jpg](docs/ABS_CODE_Theme_Laptop_Design.jpg), [logo.png](docs/logo.png)
 
 ## Delivery Schedule (4-Day Milestone Plan)
 

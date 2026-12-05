@@ -35,7 +35,8 @@ const CURRENCIES = {
   INR: { symbol: '₹', rate: 1, label: 'INR ₹', locale: 'en-IN' },
   USD: { symbol: '$', rate: 0.012, label: 'USD $', locale: 'en-US' },
   EUR: { symbol: '€', rate: 0.011, label: 'EUR €', locale: 'de-DE' },
-  AED: { symbol: 'AED ', rate: 0.044, label: 'AED', locale: 'en-AE' }
+  AED: { symbol: 'AED ', rate: 0.044, label: 'AED', locale: 'en-AE' },
+  GBP: { symbol: '£', rate: 0.0095, label: 'GBP £', locale: 'en-GB' }
 };
 
 const MODULES = [

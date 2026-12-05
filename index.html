@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ABS CODE — Curated Multi-Category Commerce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="app.js"></script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       INTRO SPLASH CURTAIN + CENTER-TO-TOP-LEFT LOGO FLIGHT
+  ========================================================== -->
+  <div id="introCurtain" aria-hidden="true">
+    <div class="intro-ring"></div>
+    <div class="h-14"></div>
+    <div id="introCaption" class="mt-8 text-center transition-opacity duration-500">
+      <div class="font-mono text-[10px] uppercase tracking-[0.28em] text-brass">abscode.store • Flagship Atelier</div>
+      <div class="mt-2.5 w-36 h-[2px] mx-auto bg-alabaster/10 rounded-full overflow-hidden">
+        <div id="introProgress" class="h-full bg-brass w-0 transition-all duration-700 ease-out"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flying Logo Element (Animated from Center -> Top-Left Navbar Slot) -->
+  <div id="flyingLogo" class="hidden">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-alabaster border border-brass/70 shadow-[0_14px_40px_rgba(0,0,0,0.6)]">
+      <img src="docs/logo.png" alt="ABS CODE" class="h-7 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+      <span class="hidden inline-flex items-center gap-2 pr-1">
+        <span class="font-brand font-bold text-lg tracking-[0.12em] text-[#134B38]">ABS CODE</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOP ANNOUNCEMENT RIBBON (SYNCED WITH ADMIN CMS)
+  ========================================================== -->
+  <div id="topAnnouncementBar" class="relative z-40 bg-brass text-obsidian text-[11px] font-semibold tracking-wide text-center py-1.5 px-4 flex items-center justify-center gap-3">
+    <span id="announcementText">Complimentary Global Express &amp; 0% EMI on flagship orders over ₹25,000</span>
+    <button onclick="scrollToSection('emiSection')" class="hidden sm:inline underline underline-offset-2 font-bold">Check Eligibility →</button>
+  </div>
+
+  <!-- =========================================================
+       STICKY EDITORIAL NAVIGATION BAR
+  ========================================================== -->
+  <header class="reveal-hero sticky top-0 z-40 bg-[#101614]/90 themed-nav backdrop-blur-xl hairline-b" style="transition-delay: 40ms;">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between gap-4">
+      <!-- Left: Brand Target Anchor -->
+      <a href="#top" id="brandTarget" class="inline-flex items-center shrink-0 opacity-0 hover:opacity-90 transition-opacity">
+        <span class="bg-alabaster px-3 py-1 rounded-full border border-brass/50 flex items-center">
+          <img src="docs/logo.png" alt="ABS CODE" class="h-7 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden font-brand font-bold text-lg tracking-[0.12em] text-[#134B38]">ABS CODE</span>
+        </span>
+      </a>
+
+      <!-- Center: Category & Feature Navigation -->
+      <nav class="hidden lg:flex items-center gap-7 text-[13px] text-alabaster/80 font-medium">
+        <button onclick="filterAndScroll('Electronics')" class="hover:text-brass transition">Electronics</button>
+        <button onclick="filterAndScroll('Watches')" class="hover:text-brass transition">Watches</button>
+        <button onclick="filterAndScroll('Fragrances')" class="hover:text-brass transition">Fragrances</button>
+        <button onclick="filterAndScroll('Home & Carry')" class="hover:text-brass transition">Home &amp; Carry</button>
+        <button onclick="scrollToSection('emiSection')" class="hover:text-brass transition">EMI Plans</button>
+        <button onclick="scrollToSection('reviewsSection')" class="hover:text-brass transition">Reviews API</button>
+      </nav>
+
+      <!-- Right: Delivery Region & Currency, Font/Theme, Search, Account, Cart -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <button onclick="openRegionModal()" id="currBtn" title="Select Delivery Country & Currency" class="px-2.5 py-1.5 rounded-full hairline hover:border-brass text-xs font-medium text-alabaster/90 tabular-nums transition flex items-center gap-1.5">
+          <span id="currFlag">🇮🇳</span>
+          <span id="currLabel">INR ₹</span>
+          <span class="text-brass">▾</span>
+        </button>
+
+        <button onclick="cycleStoreFont()" id="storeFontBtn" title="Switch Typography" class="hidden md:inline-flex px-2.5 py-1.5 rounded-full hairline hover:border-brass text-[11px] font-mono text-brass transition">
+          Aa
+        </button>
+
+        <button onclick="toggleStoreTheme()" id="storeThemeBtn" title="Toggle Dark / Alabaster Theme" class="hidden md:inline-flex w-8 h-8 rounded-full hairline hover:border-brass items-center justify-center text-xs text-brass transition">
+          ☾
+        </button>
+
+        <button onclick="openSearchModal()" aria-label="Search Catalog" title="Search (⌘K)" class="w-9 h-9 rounded-full hover:bg-alabaster/10 flex items-center justify-center text-alabaster/85 hover:text-brass transition">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+
+        <button onclick="openAccountModal()" id="accountNavBtn" aria-label="Account & 2FA" title="Account & Verification" class="hidden sm:flex items-center gap-1.5 px-2.5 h-9 rounded-full hover:bg-alabaster/10 text-xs text-alabaster/85 hover:text-brass transition">
+          <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span id="accountBadgeText" class="hidden xl:inline font-mono text-[10px]">Sign In</span>
+        </button>
+
+        <button onclick="openCartDrawer()" class="px-3.5 sm:px-4 py-2 rounded-sm border border-alabaster/45 hover:border-brass hover:bg-brass hover:text-obsidian text-xs font-semibold text-alabaster tracking-wide transition">
+          Cart (<span id="cartCountNav">2</span>)
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button onclick="toggleMobileNav()" aria-label="Menu" class="lg:hidden w-9 h-9 rounded-lg hairline flex items-center justify-center text-alabaster">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileNavPanel" class="hidden lg:hidden px-4 pb-4 pt-2 hairline-t bg-[#101614] themed-surface space-y-1 text-sm">
+      <button onclick="filterAndScroll('Electronics'); toggleMobileNav();" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-forestDeep">Electronics</button>
+      <button onclick="filterAndScroll('Watches'); toggleMobileNav();" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-forestDeep">Watches</button>
+      <button onclick="filterAndScroll('Fragrances'); toggleMobileNav();" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-forestDeep">Fragrances</button>
+      <button onclick="filterAndScroll('Home & Carry'); toggleMobileNav();" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-forestDeep">Home &amp; Carry</button>
+      <button onclick="scrollToSection('emiSection'); toggleMobileNav();" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-forestDeep text-brass">0% EMI Plans</button>
+      <button onclick="scrollToSection('reviewsSection'); toggleMobileNav();" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-forestDeep text-brass">Verified Reviews API</button>
+      <div class="pt-2 flex items-center gap-2">
+        <button onclick="openAccountModal(); toggleMobileNav();" class="flex-1 py-2 rounded-lg hairline text-xs font-semibold text-brass">Account / 2FA</button>
+        <button onclick="cycleStoreFont()" class="px-3 py-2 rounded-lg hairline text-xs font-mono text-brass">Aa Font</button>
+        <button onclick="toggleStoreTheme()" class="px-3 py-2 rounded-lg hairline text-xs text-brass">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO SECTION: LIVE 3D ATELIER STAGE (LEFT) + EDITORIAL COPY (RIGHT)
+  ========================================================== -->
+  <section id="top" class="relative hero-gradient overflow-hidden">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center min-h-[540px] lg:min-h-[610px]">
+
+      <!-- Left: Interactive 3D Hero Pedestal Still-Life -->
+      <div class="reveal-hero lg:col-span-7 relative h-[340px] sm:h-[430px] lg:h-[500px] rounded-2xl overflow-hidden hairline-brass bg-[#0E1412]/50 shadow-[0_32px_80px_-20px_rgba(0,0,0,0.85)]" style="transition-delay: 100ms;">
+        <div id="hero3dWrap" class="w-full h-full relative cursor-grab active:cursor-grabbing"></div>
+
+        <!-- Subtle Interactive Stage Badges -->
+        <div class="absolute top-4 left-4 flex items-center gap-2 pointer-events-none">
+          <span class="px-3 py-1 rounded-full bg-obsidian/75 backdrop-blur-md hairline-brass font-mono text-[10px] tracking-[0.14em] text-brass uppercase flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-sage animate-pulse"></span> Interactive 3D Atelier
+          </span>
+        </div>
+
+        <!-- Quick-Inspect Floating Pill -->
+        <div class="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+          <span class="px-3 py-1.5 rounded-full bg-obsidian/75 backdrop-blur-md hairline text-[11px] text-alabaster/80">
+            Move cursor or drag • Click any piece in catalog for 360° studio view
+          </span>
+          <button onclick="openProductStudio('SKU-E12')" class="px-3.5 py-1.5 rounded-full bg-brass/95 hover:bg-brassLight text-obsidian text-[11px] font-bold shadow-lg transition">
+            Inspect Flagship in 3D →
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Editorial Headline & Primary CTA -->
+      <div class="reveal-hero lg:col-span-5 space-y-6 lg:pl-4" style="transition-delay: 180ms;">
+        <div class="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.22em] text-brass">
+          <span class="w-6 h-[1px] bg-brass"></span>
+          <span>Autumn / Winter Collection</span>
+        </div>
+
+        <h1 id="heroHeadline" class="font-serif text-4xl sm:text-5xl xl:text-[62px] font-normal leading-[1.05] tracking-[-0.015em] text-alabaster">
+          Curated<br/>Multi-Category<br/>Commerce
+        </h1>
+
+        <p id="heroSubline" class="text-sm sm:text-base text-alabaster/75 leading-relaxed max-w-md">
+          Flagship tech, horology, fragrance, and everyday carry with 0% EMI and global delivery.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+          <button onclick="scrollToSection('catalogSection')" class="px-7 py-3.5 rounded-sm bg-brass hover:bg-brassLight text-obsidian font-semibold text-sm tracking-wide shadow-[0_14px_30px_-10px_rgba(198,168,116,0.55)] transition active:scale-[0.98]">
+            Browse Catalog
+          </button>
+          <button onclick="openProductStudio('SKU-W40')" class="px-6 py-3.5 rounded-sm hairline-brass hover:bg-brass/10 text-alabaster text-sm font-medium transition flex items-center gap-2">
+            <svg class="w-4 h-4 text-brass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M2 16l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            <span>Launch 3D Studio</span>
+          </button>
+        </div>
+
+        <!-- Micro Trust Readout -->
+        <div class="pt-4 grid grid-cols-3 gap-4 border-t border-alabaster/10 text-xs">
+          <div>
+            <div class="font-serif text-xl text-alabaster" id="heroRegionSummary">India Hub</div>
+            <div class="text-[11px] text-alabaster/55" id="heroTaxSummary">18% GST Included</div>
+          </div>
+          <div>
+            <div class="font-serif text-xl text-brass">0% APR</div>
+            <div class="text-[11px] text-alabaster/55">3 to 12m EMI</div>
+          </div>
+          <div>
+            <div class="font-serif text-xl text-alabaster">4.9 ★</div>
+            <div class="text-[11px] text-alabaster/55">Verified API</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SIGNATURE ALABASTER 01–04 EDITORIAL PILLAR STRIP
+  ========================================================== -->
+  <section class="reveal-hero bg-alabaster text-obsidian border-y border-brass/30" style="transition-delay: 240ms;">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-7 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-4 lg:divide-x divide-obsidian/15">
+      <div class="flex items-center gap-3.5 lg:pl-2">
+        <span class="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-obsidian">01</span>
+        <div class="font-serif text-xs sm:text-sm leading-tight uppercase tracking-[0.06em] font-semibold">
+          Global<br/>Shipping
+        </div>
+      </div>
+      <div class="flex items-center gap-3.5 lg:pl-7">
+        <span class="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-obsidian">02</span>
+        <div class="font-serif text-xs sm:text-sm leading-tight uppercase tracking-[0.06em] font-semibold">
+          Instant<br/>0% EMI
+        </div>
+      </div>
+      <div class="flex items-center gap-3.5 lg:pl-7">
+        <span class="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-obsidian">03</span>
+        <div class="font-serif text-xs sm:text-sm leading-tight uppercase tracking-[0.06em] font-semibold">
+          Verified<br/>Reviews API
+        </div>
+      </div>
+      <div class="flex items-center gap-3.5 lg:pl-7">
+        <span class="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-obsidian">04</span>
+        <div class="font-serif text-xs sm:text-sm leading-tight uppercase tracking-[0.06em] font-semibold">
+          Authentic<br/>Warranty
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CIRCULAR CATEGORY SHOWCASE STRIP
+  ========================================================== -->
+  <section class="bg-[#0F1715] hairline-b">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-0 lg:divide-x divide-alabaster/10">
+      <button onclick="filterAndScroll('Electronics')" class="cat-tile flex items-center gap-4 lg:px-6 text-left group">
+        <div class="cat-circle w-16 h-16 sm:w-20 sm:h-20 rounded-full shrink-0 bg-gradient-to-br from-[#232D29] to-[#111614] flex items-center justify-center p-3">
+          <svg class="w-full h-full" viewBox="0 0 64 64" fill="none">
+            <path d="M14 36V30C14 20.06 22.06 12 32 12C41.94 12 50 20.06 50 30V36" stroke="#C6A874" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="9" y="33" width="10" height="19" rx="5" fill="#2A3430" stroke="#F2EDE4" stroke-width="2"/>
+            <rect x="45" y="33" width="10" height="19" rx="5" fill="#2A3430" stroke="#F2EDE4" stroke-width="2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-serif text-lg sm:text-xl text-alabaster group-hover:text-brass transition">Electronics</div>
+          <div class="font-mono text-[10px] text-alabaster/50 mt-0.5">Audio &amp; Desk Tech</div>
+        </div>
+      </button>
+
+      <button onclick="filterAndScroll('Watches')" class="cat-tile flex items-center gap-4 lg:px-6 text-left group">
+        <div class="cat-circle w-16 h-16 sm:w-20 sm:h-20 rounded-full shrink-0 bg-gradient-to-br from-[#28241E] to-[#111514] flex items-center justify-center p-3">
+          <svg class="w-full h-full" viewBox="0 0 64 64" fill="none">
+            <rect x="25" y="6" width="14" height="10" rx="2" fill="#5A4530"/>
+            <rect x="25" y="48" width="14" height="10" rx="2" fill="#5A4530"/>
+            <circle cx="32" cy="32" r="17" fill="#162420" stroke="#C6A874" stroke-width="3"/>
+            <line x1="32" y1="32" x2="32" y2="21" stroke="#F2EDE4" stroke-width="2" stroke-linecap="round"/>
+            <line x1="32" y1="32" x2="40" y2="35" stroke="#C6A874" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="2" fill="#C6A874"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-serif text-lg sm:text-xl text-alabaster group-hover:text-brass transition">Watches</div>
+          <div class="font-mono text-[10px] text-alabaster/50 mt-0.5">Swiss &amp; Mechanical</div>
+        </div>
+      </button>
+
+      <button onclick="filterAndScroll('Fragrances')" class="cat-tile flex items-center gap-4 lg:px-6 text-left group">
+        <div class="cat-circle w-16 h-16 sm:w-20 sm:h-20 rounded-full shrink-0 bg-gradient-to-br from-[#2A261F] to-[#121614] flex items-center justify-center p-3">
+          <svg class="w-full h-full" viewBox="0 0 64 64" fill="none">
+            <rect x="26" y="10" width="12" height="8" rx="1.5" fill="#C6A874"/>
+            <rect x="29" y="18" width="6" height="4" fill="#9D7F4B"/>
+            <rect x="17" y="22" width="30" height="32" rx="4" fill="#2A2218" stroke="#F2EDE4" stroke-width="2"/>
+            <rect x="23" y="30" width="18" height="14" rx="1.5" fill="#F2EDE4"/>
+            <line x1="26" y1="35" x2="38" y2="35" stroke="#111514" stroke-width="1.5"/>
+            <line x1="28" y1="39" x2="36" y2="39" stroke="#9D7F4B" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-serif text-lg sm:text-xl text-alabaster group-hover:text-brass transition">Fragrances</div>
+          <div class="font-mono text-[10px] text-alabaster/50 mt-0.5">Extrait &amp; Oud</div>
+        </div>
+      </button>
+
+      <button onclick="filterAndScroll('Home & Carry')" class="cat-tile flex items-center gap-4 lg:px-6 text-left group">
+        <div class="cat-circle w-16 h-16 sm:w-20 sm:h-20 rounded-full shrink-0 bg-gradient-to-br from-[#2C241D] to-[#121614] flex items-center justify-center p-3">
+          <svg class="w-full h-full" viewBox="0 0 64 64" fill="none">
+            <path d="M23 24V19C23 15.13 26.13 12 30 12H34C37.87 12 41 15.13 41 19V24" stroke="#C6A874" stroke-width="2.6"/>
+            <rect x="12" y="24" width="40" height="26" rx="6" fill="#3A2D22" stroke="#F2EDE4" stroke-width="2"/>
+            <line x1="22" y1="24" x2="22" y2="50" stroke="#C6A874" stroke-width="2"/>
+            <line x1="42" y1="24" x2="42" y2="50" stroke="#C6A874" stroke-width="2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-serif text-lg sm:text-xl text-alabaster group-hover:text-brass transition">Home &amp; Carry</div>
+          <div class="font-mono text-[10px] text-alabaster/50 mt-0.5">Full-Grain Leather</div>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN CURATED CATALOG SECTION (CLICK ANY PRODUCT -> 3D VIEW)
+  ========================================================== -->
+  <section id="catalogSection" class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18 space-y-8">
+    <div class="scroll-reveal flex flex-col md:flex-row md:items-end justify-between gap-5">
+      <div>
+        <div class="font-mono text-[10.5px] uppercase tracking-[0.22em] text-brass mb-2">Interactive 3D Showroom</div>
+        <h2 class="font-serif text-3xl sm:text-4xl text-alabaster">The Flagship Collection</h2>
+        <p class="text-sm text-alabaster/65 mt-1.5 max-w-xl">
+          Select any piece to open the interactive 360° 3D studio on the left alongside live pricing, material finishes, and 0% EMI terms on the right.
+        </p>
+      </div>
+
+      <!-- Category Filter Pills & Sort -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div id="catalogFilterBar" class="flex flex-wrap gap-1.5"></div>
+        <select id="catalogSort" onchange="renderCatalogGrid()" class="px-3 py-2 rounded-full store-input text-xs">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Dynamic Product Grid -->
+    <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6"></div>
+  </section>
+
+  <!-- =========================================================
+       INSTANT 0% EMI PLANNER SECTION
+  ========================================================== -->
+  <section id="emiSection" class="scroll-reveal bg-forestDeep/70 border-y border-brass/25">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-5 space-y-4">
+        <span class="px-3 py-1 rounded-full bg-brass/15 text-brass font-mono text-[10px] uppercase tracking-[0.18em]">02 • Instant 0% EMI</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-alabaster leading-tight">Transparent Monthly Ownership, Zero Interest.</h2>
+        <p class="text-sm text-alabaster/70 leading-relaxed">
+          Split flagship purchases across 3, 6, or 12 monthly installments with instant BIN verification on HDFC, ICICI, Axis, Visa Infinite, and Amex cards.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-1 font-mono text-[10.5px] text-brass">
+          <span class="px-3 py-1 rounded-full bg-obsidian/70 hairline">No Hidden Fees</span>
+          <span class="px-3 py-1 rounded-full bg-obsidian/70 hairline">Instant 3DS2 Approval</span>
+          <span class="px-3 py-1 rounded-full bg-obsidian/70 hairline">DDP Duty Included</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 rounded-2xl bg-[#111715] themed-surface hairline-brass p-5 sm:p-6 space-y-5 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs text-alabaster/60">Adjust Purchase Amount</div>
+            <div id="emiSliderVal" class="font-serif text-2xl sm:text-3xl text-brass font-semibold tabular-nums mt-0.5">₹48,500</div>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sage/15 text-sage font-mono text-[10px]">SUBVENTION ACTIVE</span>
+        </div>
+        <input id="emiRange" type="range" min="10000" max="120000" step="1000" value="48500" oninput="renderEmiPlans(this.value)" class="w-full accent-[#C6A874]" />
+        <div id="emiPlansGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VERIFIED REVIEWS API SECTION
+  ========================================================== -->
+  <section id="reviewsSection" class="scroll-reveal max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 space-y-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <div class="font-mono text-[10.5px] uppercase tracking-[0.22em] text-brass mb-2">03 • Cryptographically Verified Feedback</div>
+        <h2 class="font-serif text-3xl sm:text-4xl text-alabaster">Verified Reviews API</h2>
+      </div>
+      <div class="flex items-center gap-3 px-4 py-2 rounded-full bg-slateCard themed-surface hairline-brass text-xs">
+        <span class="w-2 h-2 rounded-full bg-sage animate-pulse"></span>
+        <span class="font-mono text-alabaster/80">reviews.abscode.store/v2 • 4.9 ★ (2,418)</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="rounded-2xl bg-slateCard themed-surface hairline p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-brass text-sm tracking-widest">★★★★★</span>
+          <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-sage/15 text-sage">VERIFIED ORDER</span>
+        </div>
+        <p class="font-serif text-lg text-alabaster leading-snug">“The Chronos 40mm matches the 3D studio finish down to the brushed chamfer. Arrived in Frankfurt in 48 hours with zero customs friction.”</p>
+        <div class="pt-2 border-t border-alabaster/10 flex justify-between text-xs text-alabaster/60">
+          <span>Lukas W. • Berlin</span><span class="font-mono text-brass">SKU-W40</span>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-alabaster text-obsidian p-6 space-y-4 shadow-xl">
+        <div class="flex items-center justify-between">
+          <span class="text-brassDark text-sm tracking-widest">★★★★★</span>
+          <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-obsidian text-brass">0% EMI BUYER</span>
+        </div>
+        <p class="font-serif text-lg leading-snug">“Acoustic isolation on the Studio ANC Reference is studio-grade, and checking out on 6-month 0% EMI took less than 20 seconds.”</p>
+        <div class="pt-2 border-t border-obsidian/15 flex justify-between text-xs text-obsidian/70">
+          <span>Aarav S. • Kolkata</span><span class="font-mono font-semibold">SKU-E12</span>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-slateCard themed-surface hairline p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-brass text-sm tracking-widest">★★★★★</span>
+          <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-sage/15 text-sage">VERIFIED ORDER</span>
+        </div>
+        <p class="font-serif text-lg text-alabaster leading-snug">“Santal &amp; Oud Extrait lingers for 14+ hours. Packaging feels archival, and the bottle weight is unmistakable.”</p>
+        <div class="pt-2 border-t border-alabaster/10 flex justify-between text-xs text-alabaster/60">
+          <span>Tariq M. • Dubai</span><span class="font-mono text-brass">SKU-F09</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="bg-[#0B0F0E] hairline-t mt-auto">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-alabaster/55">
+      <div class="flex items-center gap-3">
+        <span class="font-brand font-bold text-base tracking-[0.16em] text-alabaster">ABS CODE</span>
+        <span>•</span>
+        <span>Curated Multi-Category Commerce</span>
+      </div>
+      <div class="flex items-center gap-4 font-mono text-[11px]">
+        <button onclick="replayIntro()" class="hover:text-brass transition">Replay Intro</button>
+        <a href="admin/index.html" class="hover:text-brass transition">Admin Console ↗</a>
+        <span>© 2026 ABSCODE</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       FLAGSHIP SPLIT-SCREEN 3D PRODUCT STUDIO MODAL
+       LEFT: INTERACTIVE 3D WEBGL VIEWER  |  RIGHT: DETAILS & PRICE
+  ========================================================== -->
+  <div id="productStudioModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-2 sm:p-4 lg:p-6" onclick="if(event.target===this) closeProductStudio()">
+    <div class="studio-enter relative w-full max-w-[1240px] h-[94vh] lg:h-[84vh] max-h-[820px] rounded-[24px] sm:rounded-[30px] bg-[#121816] hairline-brass shadow-[0_40px_100px_-15px_rgba(0,0,0,0.9)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+      <button onclick="closeProductStudio()" aria-label="Close 3D Studio" class="absolute top-3.5 right-3.5 z-30 w-9 h-9 rounded-full bg-obsidian/85 backdrop-blur-md hairline hover:border-brass text-alabaster flex items-center justify-center transition">
+        ✕
+      </button>
+
+      <!-- LEFT SIDE: REAL-TIME THREE.JS 3D STUDIO (7 cols on Desktop) -->
+      <div id="studioLeftCol" class="lg:col-span-7 relative stage-obsidian h-[330px] sm:h-[380px] lg:h-full flex flex-col justify-between overflow-hidden border-b lg:border-b-0 lg:border-r border-alabaster/10">
+        <div id="studioCanvasWrap" class="absolute inset-0 w-full h-full"></div>
+
+        <div class="relative z-10 p-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+          <div class="pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-obsidian/75 backdrop-blur-md hairline-brass font-mono text-[10px] text-brass">
+            <span class="w-2 h-2 rounded-full bg-sage animate-pulse"></span>
+            <span>LIVE 3D STUDIO • WEBGL</span>
+          </div>
+
+          <div class="pointer-events-auto flex items-center gap-1 p-1 rounded-full bg-obsidian/75 backdrop-blur-md hairline text-[10px] font-mono mr-10 lg:mr-0">
+            <button onclick="setStudioLight('obsidian')" id="lightObsidian" class="px-2.5 py-1 rounded-full bg-brass text-obsidian font-bold">Obsidian</button>
+            <button onclick="setStudioLight('brass')" id="lightBrass" class="px-2.5 py-1 rounded-full text-alabaster/75 hover:text-alabaster">Brass</button>
+            <button onclick="setStudioLight('alabaster')" id="lightAlabaster" class="px-2.5 py-1 rounded-full text-alabaster/75 hover:text-alabaster">Alabaster</button>
+          </div>
+        </div>
+
+        <div class="relative z-10 p-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+          <div class="pointer-events-auto flex items-center gap-1 p-1 rounded-full bg-obsidian/75 backdrop-blur-md hairline text-[10.5px] font-mono">
+            <button onclick="setCameraPreset('hero')" class="px-2.5 py-1 rounded-full hover:bg-brass hover:text-obsidian text-alabaster/85 transition">3/4 Hero</button>
+            <button onclick="setCameraPreset('side')" class="px-2.5 py-1 rounded-full hover:bg-brass hover:text-obsidian text-alabaster/85 transition">Profile</button>
+            <button onclick="setCameraPreset('top')" class="px-2.5 py-1 rounded-full hover:bg-brass hover:text-obsidian text-alabaster/85 transition">Top</button>
+            <button onclick="setCameraPreset('macro')" class="px-2.5 py-1 rounded-full hover:bg-brass hover:text-obsidian text-alabaster/85 transition">Macro</button>
+          </div>
+
+          <div class="pointer-events-auto flex items-center gap-1.5">
+            <button onclick="zoomStudio(-0.55)" title="Zoom In" class="w-8 h-8 rounded-full bg-obsidian/75 backdrop-blur-md hairline hover:border-brass text-alabaster font-bold text-sm">+</button>
+            <button onclick="zoomStudio(0.55)" title="Zoom Out" class="w-8 h-8 rounded-full bg-obsidian/75 backdrop-blur-md hairline hover:border-brass text-alabaster font-bold text-sm">−</button>
+            <button onclick="toggleAutoSpin()" id="spinBtn" class="px-3 h-8 rounded-full bg-brass text-obsidian font-mono text-[10px] font-bold">Auto-Spin: ON</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE: PRODUCT DETAILS, FINISH SWATCHES, PRICE & CHECKOUT -->
+      <div class="lg:col-span-5 h-full overflow-y-auto p-5 sm:p-7 flex flex-col justify-between gap-5 bg-[#121816]" id="studioDetailsCol"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DELIVERY COUNTRY & REGION / CURRENCY SELECTOR MODAL
+  ========================================================== -->
+  <div id="regionModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="if(event.target===this) closeRegionModal()">
+    <div class="w-full max-w-md rounded-3xl bg-[#131A18] hairline-brass p-6 space-y-4 studio-enter">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-brass">Localization &amp; Tax Engine</span>
+          <h3 class="font-serif text-2xl text-alabaster mt-0.5">Delivery Region &amp; Currency</h3>
+        </div>
+        <button onclick="closeRegionModal()" class="w-8 h-8 rounded-full hairline text-alabaster/70">✕</button>
+      </div>
+      <div id="regionListBox" class="space-y-2 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SLIDE-OVER SHOPPING BAG / CART DRAWER
+  ========================================================== -->
+  <div id="cartDrawerModal" class="hidden fixed inset-0 z-50 modal-backdrop flex justify-end" onclick="if(event.target===this) closeCartDrawer()">
+    <div class="drawer-right w-full max-w-md h-full bg-[#121816] hairline-l border-l border-brass/30 p-5 sm:p-6 flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between pb-4 hairline-b">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-brass">Atelier Bag</span>
+          <h3 class="font-serif text-2xl text-alabaster">Your Selection (<span id="cartCountDrawer">2</span>)</h3>
+        </div>
+        <button onclick="closeCartDrawer()" class="w-9 h-9 rounded-full hairline flex items-center justify-center text-alabaster/75 hover:text-alabaster">✕</button>
+      </div>
+
+      <div id="cartItemsList" class="flex-1 overflow-y-auto py-4 space-y-3"></div>
+
+      <div class="pt-4 hairline-t space-y-3.5 text-xs">
+        <form onsubmit="applyPromoCode(event)" class="flex gap-2">
+          <input id="cartPromoInput" placeholder="Promo code (try ABSVIP15)" class="flex-1 px-3.5 py-2.5 rounded-xl store-input font-mono uppercase text-xs" />
+          <button type="submit" class="px-4 py-2.5 rounded-xl hairline-brass text-brass hover:bg-brass hover:text-obsidian font-semibold transition">Apply</button>
+        </form>
+
+        <div id="cartTotalsBox" class="space-y-1.5 text-alabaster/75"></div>
+
+        <button onclick="openCheckoutModal()" class="w-full py-3.5 rounded-sm bg-brass hover:bg-brassLight text-obsidian font-bold text-sm tracking-wide shadow-lg transition active:scale-[0.99]">
+          Proceed to Global Checkout →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VERIFIED GLOBAL CHECKOUT MODAL (CARD, BIN, 3DS2 & EMI)
+  ========================================================== -->
+  <div id="checkoutModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-5" onclick="if(event.target===this) closeCheckoutModal()">
+    <div class="w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#131A18] hairline-brass p-6 space-y-4 studio-enter">
+      <div class="flex items-center justify-between pb-3 hairline-b">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-brass">PCI-Compliant Card &amp; 0% EMI Verification</span>
+          <h3 class="font-serif text-2xl text-alabaster">Verified Global Checkout</h3>
+        </div>
+        <button onclick="closeCheckoutModal()" class="w-8 h-8 rounded-full hairline text-alabaster/70">✕</button>
+      </div>
+
+      <div id="checkoutBody" class="space-y-4 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       QUICK SEARCH MODAL (⌘K)
+  ========================================================== -->
+  <div id="searchModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-start justify-center pt-16 sm:pt-24 px-4" onclick="if(event.target===this) closeSearchModal()">
+    <div class="w-full max-w-xl rounded-2xl bg-[#131A18] hairline-brass shadow-2xl overflow-hidden studio-enter">
+      <div class="flex items-center gap-3 px-4 py-3.5 hairline-b">
+        <svg class="w-4 h-4 text-brass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" type="text" placeholder="Search watches, audio, oud, leather carry..." class="w-full bg-transparent text-sm text-alabaster placeholder:text-alabaster/45 focus:outline-none" oninput="renderSearchResults(this.value)" />
+        <kbd class="px-2 py-0.5 rounded bg-obsidian hairline font-mono text-[10px] text-alabaster/60">ESC</kbd>
+      </div>
+      <div id="searchResults" class="max-h-80 overflow-y-auto p-2 space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MULTI-METHOD CREDENTIAL VERIFICATION & 2FA MODAL
+  ========================================================== -->
+  <div id="accountModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="if(event.target===this) closeAccountModal()">
+    <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-[#131A18] hairline-brass p-6 space-y-4 studio-enter">
+      <div class="flex items-center justify-between pb-3 hairline-b">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-brass">Atelier Auth &amp; 2FA Gate</span>
+          <h3 class="font-serif text-2xl text-alabaster mt-0.5">Verify Credentials</h3>
+        </div>
+        <button onclick="closeAccountModal()" class="w-8 h-8 rounded-full hairline text-alabaster/70">✕</button>
+      </div>
+
+      <div id="accountBody" class="space-y-4 text-xs"></div>
+
+      <div class="pt-3 hairline-t flex items-center justify-between text-[11px]">
+        <button onclick="closeAccountModal(); openCartDrawer();" class="text-brass hover:underline font-medium">Open Shopping Bag</button>
+        <a href="admin/index.html" class="text-alabaster/70 hover:text-brass font-mono">Owner Admin Portal ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toastStack" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+
+</body>
+</html>
