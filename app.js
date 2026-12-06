@@ -1916,6 +1916,45 @@ window.addEventListener('keydown', e => {
   }
 });
 
+async function syncCatalogFromBackend() {
+  const apiUrl = (window.ABSCODE_API_URL || 'http://localhost:8000/api');
+  try {
+    const res = await fetch(`${apiUrl}/catalog?region=${STORE.region}`, {
+      signal: AbortSignal.timeout ? AbortSignal.timeout(1200) : undefined
+    });
+    if (!res.ok) return;
+    const rows = await res.json();
+    if (!Array.isArray(rows) || !rows.length) return;
+    rows.forEach(remote => {
+      const local = STORE.products.find(p => p.sku === remote.sku);
+      if (local) {
+        local.stock = remote.stock;
+        local.priceInr = remote.price_inr;
+      } else if (remote.is_active) {
+        STORE.products.unshift({
+          sku: remote.sku,
+          name: remote.name,
+          category: remote.category,
+          modelType: remote.model_type || 'watch',
+          priceInr: remote.price_inr,
+          stock: remote.stock,
+          rating: remote.rating || 4.9,
+          reviews: remote.review_count || 0,
+          badge: remote.badge || 'Curated',
+          hub: remote.hub || 'IN-CCU / Global',
+          tagline: remote.tagline || '',
+          specs: remote.specs || [],
+          finishes: remote.finishes || [{ name: 'Obsidian Matte', primary: 0x1b201e, accent: 0xc6a874, hex: '#1B201E' }]
+        });
+      }
+    });
+    renderCatalogGrid();
+    if (STUDIO.active) renderStudioDetails();
+  } catch {
+    // Offline/static mode fallback active automatically
+  }
+}
+
 window.addEventListener('DOMContentLoaded', () => {
   hydrateFromSharedAdmin();
   applyStorePreferences();
@@ -1925,4 +1964,5 @@ window.addEventListener('DOMContentLoaded', () => {
   initHero3D();
   initScrollReveals();
   runIntroTransition();
+  syncCatalogFromBackend();
 });

@@ -47,6 +47,13 @@ body.theme-light .themed-surface {
   background-color: #FAF7F2 !important;
   color: #141B18 !important;
 }
+body.theme-light footer {
+  background-color: #EAE2D5 !important;
+  color: #141B18 !important;
+}
+body.theme-light #emiSection {
+  background-color: #E7DFD1 !important;
+}
 body.theme-light .text-alabaster,
 body.theme-light .text-alabaster\/90,
 body.theme-light .text-alabaster\/85,

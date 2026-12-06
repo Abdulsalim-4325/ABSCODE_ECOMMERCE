@@ -872,6 +872,13 @@ function adjustStock(sku, delta) {
   logAudit('Catalog', `Adjusted ${sku} stock by ${delta > 0 ? '+' + delta : delta} (now ${item.stock})`, item.stock <= 5 ? 'warn' : 'ok');
   renderPage();
   showToast(`${sku} stock updated → ${item.stock}`, item.stock <= 5 ? 'warn' : 'ok');
+
+  const apiUrl = window.ABSCODE_API_URL || 'http://localhost:8000/api';
+  fetch(`${apiUrl}/admin/stock/${encodeURIComponent(sku)}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ delta, actor_email: 'abdulsalim432005@gmail.com' })
+  }).catch(() => {});
 }
 function toggleSkuActive(sku) {
   const item = STATE.catalog.find(i => i.sku === sku);
